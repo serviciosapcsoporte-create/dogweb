@@ -3,6 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- DOGWEB-TOOLS-REDIRECT: enlaces viejos /?h=clave ahora viven en /herramientas/ -->
+<script>
+(function(){
+  var M={visibilidad:'visibilidad-local-google-maps',fuga:'calculadora-fuga-respuesta-whatsapp',web:'web-landing-o-catalogo',vision:'checklist-vision-ia-operacion',ticket:'simulador-ticket-promedio'};
+  try{
+    var k=new URLSearchParams(location.search).get('h');
+    if(k&&M[k]){location.replace('/herramientas/'+M[k]+'.html');}
+  }catch(e){}
+})();
+</script>
+
 <title>DogWeb — Agencia de Marketing B2B: Videos con IA, SEO Local y Meta Ads en Colombia</title>
 <meta name="description" content="Acelera la captación B2B de tu empresa. Combinamos producción audiovisual con Inteligencia Artificial, estrategias SEO y campañas Meta Ads con entregables semanales.">
 <meta name="keywords" content="desarrollo web profesional Colombia, chatbot IA WhatsApp, automatización empresarial, páginas web Elementor, landing pages Bogotá, IA para negocios, marketing digital estratégico, posicionamiento web, SEO técnico, ChatGPT integración, WhatsApp bots, conversión de leads, agencia digital Colombia, servicios IA, soluciones digitales, experto en web development">
@@ -3427,60 +3438,51 @@ html,body{background-color:#FAFAF8;}
 <!-- ¿POR QUÉ DOGWEB? -->
 
 <!-- DOGWEB-TOOLS-FREE -->
-<section class="dw-tools" id="herramientas-gratis" data-webhook="">
+<section class="dw-tools" id="herramientas-gratis">
   <div class="dw-tools-inner">
     <div class="dw-tools-head">
-      <span class="dw-tools-eyebrow">HERRAMIENTAS GRATUITAS · DIAGNÓSTICO EN 5 MIN</span>
+      <span class="dw-tools-eyebrow">HERRAMIENTAS GRATUITAS &middot; DIAGN&Oacute;STICO EN 5 MIN</span>
       <h2>Empiece con <em>datos</em>, no con una propuesta.</h2>
-      <p>Cinco herramientas gratis para medir su captación: sin formularios largos, sin compromiso y con un diagnóstico inmediato. Máximo 4 campos por herramienta.</p>
+      <p>Cinco herramientas gratis, cada una con su p&aacute;gina propia: sin formularios largos, sin compromiso y con un diagn&oacute;stico inmediato. M&aacute;ximo 4 campos por herramienta.</p>
     </div>
     <div class="dw-tools-grid">
-      <button type="button" class="dw-tool-card" data-open="visibilidad">
-        <span class="dw-tool-num">01 · DIAGNÓSTICO</span>
-        <span class="dw-tool-icon" aria-hidden="true">📍</span>
+      <a class="dw-tool-card" href="herramientas/visibilidad-local-google-maps.html">
+        <span class="dw-tool-num">01 &middot; DIAGN&Oacute;STICO</span>
+        <span class="dw-tool-icon" aria-hidden="true">&#128205;</span>
         <h3>Checklist de Visibilidad Local y Google Maps</h3>
-        <p>¿Aparece su negocio cuando lo buscan en su zona? Revise ficha, reseñas y señales locales en 5 minutos.</p>
-        <span class="dw-tool-go">USAR GRATIS →</span>
-      </button>
-      <button type="button" class="dw-tool-card" data-open="fuga">
-        <span class="dw-tool-num">02 · MEDICIÓN</span>
-        <span class="dw-tool-icon" aria-hidden="true">⏱️</span>
+        <p>&#191;Aparece su negocio cuando lo buscan en su zona? Revise ficha, rese&ntilde;as y se&ntilde;ales locales en 5 minutos.</p>
+        <span class="dw-tool-go">ABRIR DIAGN&Oacute;STICO &rarr;</span>
+      </a>
+      <a class="dw-tool-card" href="herramientas/calculadora-fuga-respuesta-whatsapp.html">
+        <span class="dw-tool-num">02 &middot; MEDICI&Oacute;N</span>
+        <span class="dw-tool-icon" aria-hidden="true">&#9201;</span>
         <h3>Calculadora de Fuga por Demora en Respuesta</h3>
-        <p>Cuántos clientes potenciales se enfrían mientras su negocio tarda en contestar por WhatsApp.</p>
-        <span class="dw-tool-go">USAR GRATIS →</span>
-      </button>
-      <button type="button" class="dw-tool-card" data-open="web">
-        <span class="dw-tool-num">03 · DIAGNÓSTICO</span>
-        <span class="dw-tool-icon" aria-hidden="true">🧭</span>
-        <h3>Evaluador: ¿Web, Landing o Catálogo?</h3>
-        <p>Un veredicto directo según cómo compran sus clientes y qué quiere lograr en digital.</p>
-        <span class="dw-tool-go">USAR GRATIS →</span>
-      </button>
-      <button type="button" class="dw-tool-card" data-open="vision">
-        <span class="dw-tool-num">04 · OPERACIÓN</span>
-        <span class="dw-tool-icon" aria-hidden="true">🎯</span>
-        <h3>Checklist de Operación con Visión IA (Hikvision / Dahua)</h3>
-        <p>¿Sus cámaras solo graban o pueden entregar conteo y datos útiles a su operación?</p>
-        <span class="dw-tool-go">USAR GRATIS →</span>
-      </button>
-      <button type="button" class="dw-tool-card" data-open="ticket">
-        <span class="dw-tool-num">05 · SIMULADOR</span>
-        <span class="dw-tool-icon" aria-hidden="true">💹</span>
+        <p>Cu&aacute;ntos clientes potenciales se enfr&iacute;an mientras su negocio tarda en contestar por WhatsApp.</p>
+        <span class="dw-tool-go">ABRIR DIAGN&Oacute;STICO &rarr;</span>
+      </a>
+      <a class="dw-tool-card" href="herramientas/web-landing-o-catalogo.html">
+        <span class="dw-tool-num">03 &middot; DIAGN&Oacute;STICO</span>
+        <span class="dw-tool-icon" aria-hidden="true">&#129513;</span>
+        <h3>Evaluador: &#191;Web, Landing o Cat&aacute;logo?</h3>
+        <p>Un veredicto directo seg&uacute;n c&oacute;mo compran sus clientes y qu&eacute; quiere lograr en digital.</p>
+        <span class="dw-tool-go">ABRIR DIAGN&Oacute;STICO &rarr;</span>
+      </a>
+      <a class="dw-tool-card" href="herramientas/checklist-vision-ia-operacion.html">
+        <span class="dw-tool-num">04 &middot; OPERACI&Oacute;N</span>
+        <span class="dw-tool-icon" aria-hidden="true">&#128247;</span>
+        <h3>Checklist de Operaci&oacute;n con Visi&oacute;n IA (Hikvision / Dahua)</h3>
+        <p>&#191;Sus c&aacute;maras solo graban o pueden entregar conteo y datos &uacute;tiles a su operaci&oacute;n?</p>
+        <span class="dw-tool-go">ABRIR DIAGN&Oacute;STICO &rarr;</span>
+      </a>
+      <a class="dw-tool-card" href="herramientas/simulador-ticket-promedio.html">
+        <span class="dw-tool-num">05 &middot; SIMULADOR</span>
+        <span class="dw-tool-icon" aria-hidden="true">&#127991;</span>
         <h3>Simulador de Ticket Promedio</h3>
-        <p>Combos y adicionales para vender más sin bajar margen. Ideal para restaurantes y comercio.</p>
-        <span class="dw-tool-go">USAR GRATIS →</span>
-      </button>
+        <p>Combos y adicionales para vender m&aacute;s sin bajar margen. Ideal para restaurantes y comercio.</p>
+        <span class="dw-tool-go">ABRIR DIAGN&Oacute;STICO &rarr;</span>
+      </a>
     </div>
-    <div class="dw-tool-work" id="dw-tool-work" hidden>
-      <div class="dw-tool-work-head">
-        <div><h3 id="dw-tool-work-title"></h3><p id="dw-tool-work-sub"></p></div>
-        <button type="button" class="dw-tool-close" data-close aria-label="Cerrar herramienta">CERRAR ✕</button>
-      </div>
-      <form id="dw-tool-form"></form>
-      <div class="dw-tool-result" id="dw-tool-result" aria-live="polite" hidden></div>
-      <div class="dw-tool-status" id="dw-tool-status"></div>
-    </div>
-    <div class="dw-tools-cta">¿Prefiere que lo revisemos juntos? <a href="https://wa.me/573337450634?text=Hola%20Alejandro%2C%20quiero%20mi%20diagn%C3%B3stico%20B2B%20gratuito">Escríbanos por WhatsApp</a> · Diagnóstico inicial sin costo, sin compromiso.</div>
+    <div class="dw-tools-cta">&#191;Prefiere que lo revisemos juntos? <a href="https://wa.me/573337450634?text=Hola%20Alejandro%2C%20quiero%20mi%20diagn%C3%B3stico%20B2B%20gratuito">Escr&iacute;banos por WhatsApp</a> &middot; Diagn&oacute;stico inicial sin costo, sin compromiso.</div>
   </div>
 </section>
 
@@ -3748,7 +3750,7 @@ html,body{background-color:#FAFAF8;}
       <a href="software-para-salones.html">Software para Salones</a><br>
       <a href="marketing-digital-para-restaurantes.html">Marketing para Restaurantes</a><br>
       <a href="pagina-web-para-clinicas.html">Web para Clínicas</a><br>
-      <a href="/?h=visibilidad#herramientas-gratis">Herramientas gratis</a><br>
+      <a href="/herramientas/">Herramientas gratis</a><br>
       <a href="blog.html">Blog completo</a>
     </div>
   </div>
@@ -4682,7 +4684,6 @@ if ('serviceWorker' in navigator) {
   }
 })();
 </script>
-<script src="assets/tools.js" defer></script>
 
 <!-- DW-WHY-MARQUEE-PAUSE -->
 <script>

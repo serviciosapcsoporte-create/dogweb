@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulador de ticket promedio: combos y adicionales | DogWeb</title>
+<meta name="description" content="Calcule cuánto puede subir su ticket promedio con tres estructuras de combo y adicionales, sin tocar el precio de su producto principal.">
+<meta name="keywords" content="ticket promedio, combos restaurante, venta adicional, subir ticket sin subir precios, upselling pymes">
+<meta name="author" content="DogWeb - Alejandro Piraquive">
+<meta name="robots" content="index, follow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; media-src 'self'; connect-src 'self' https://api.web3forms.com https://static.cloudflareinsights.com; frame-src 'self' https://www.google.com https://maps.google.com; form-action 'self' https://api.web3forms.com;">
+<meta property="og:title" content="Simulador de ticket promedio: combos y adicionales | DogWeb">
+<meta property="og:description" content="Calcule cuánto puede subir su ticket promedio con tres estructuras de combo y adicionales, sin tocar el precio de su producto principal.">
+<meta property="og:image" content="https://dogweb.lat/og-image.png?v=20261117">
+<meta property="og:url" content="https://dogweb.lat/herramientas/simulador-ticket-promedio.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Simulador de ticket promedio: combos y adicionales | DogWeb">
+<meta name="twitter:description" content="Calcule cuánto puede subir su ticket promedio con tres estructuras de combo y adicionales, sin tocar el precio de su producto principal.">
+<link rel="canonical" href="https://dogweb.lat/herramientas/simulador-ticket-promedio.html">
+<link rel="icon" href="../logo.png" type="image/png">
+<!-- FONTS-LOCAL-DOGWEB: fuentes autoalojadas + preload (sin FOUT, sin CLS) -->
+<link rel="preload" href="../assets/fonts/plus-jakarta-sans-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('../assets/fonts/plus-jakarta-sans-latin-var.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../assets/fonts/inter-latin-var.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Rajdhani';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../assets/fonts/rajdhani-latin-600.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Rajdhani';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../assets/fonts/rajdhani-latin-700.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Fallbacks metricos por peso (Fuente local real + size-adjust calibrado).
+   Arial=regular, Arial Bold=700, Arial Black=900 en Windows: local() debe pedir la cara exacta. */
+@font-face {
+  font-family: 'PJS Fallback';
+  src: local('Arial'), local('Helvetica'), local('Liberation Sans');
+  font-weight: 400;
+  size-adjust: 103.2%;
+  ascent-override: 100.78%;
+  descent-override: 21.32%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'PJS Fallback';
+  src: local('Arial'), local('Helvetica'), local('Liberation Sans');
+  font-weight: 500;
+  size-adjust: 104.68%;
+  ascent-override: 99.35%;
+  descent-override: 20.99%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'PJS Fallback';
+  src: local('Arial Bold'), local('Arial'), local('Liberation Sans Bold'), local('Liberation Sans');
+  font-weight: 600;
+  size-adjust: 99%;
+  ascent-override: 105.05%;
+  descent-override: 22.22%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'PJS Fallback';
+  src: local('Arial Bold'), local('Arial'), local('Liberation Sans Bold'), local('Liberation Sans');
+  font-weight: 700;
+  size-adjust: 96.1%;
+  ascent-override: 108.22%;
+  descent-override: 22.89%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'PJS Fallback';
+  src: local('Arial Black'), local('Arial Bold'), local('Arial'), local('Liberation Sans');
+  font-weight: 800 900;
+  size-adjust: 87.8%;
+  ascent-override: 118.45%;
+  descent-override: 25.06%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('Helvetica'), local('Liberation Sans');
+  font-weight: 400;
+  size-adjust: 106.09%;
+  ascent-override: 91.43%;
+  descent-override: 22.62%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('Helvetica'), local('Liberation Sans');
+  font-weight: 500;
+  size-adjust: 107.05%;
+  ascent-override: 90.61%;
+  descent-override: 22.42%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial Bold'), local('Arial'), local('Liberation Sans Bold'), local('Liberation Sans');
+  font-weight: 600;
+  size-adjust: 102.5%;
+  ascent-override: 94.63%;
+  descent-override: 23.41%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial Bold'), local('Arial'), local('Liberation Sans Bold'), local('Liberation Sans');
+  font-weight: 700;
+  size-adjust: 101.36%;
+  ascent-override: 95.7%;
+  descent-override: 23.68%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial Black'), local('Arial Bold'), local('Arial'), local('Liberation Sans');
+  font-weight: 800;
+  size-adjust: 96.85%;
+  ascent-override: 100.15%;
+  descent-override: 24.78%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial Black'), local('Arial Bold'), local('Arial'), local('Liberation Sans');
+  font-weight: 900;
+  size-adjust: 94.85%;
+  ascent-override: 102.27%;
+  descent-override: 25.3%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Rajdhani Fallback';
+  src: local('Arial Bold'), local('Arial'), local('Liberation Sans Bold'), local('Liberation Sans');
+  font-weight: 600;
+  size-adjust: 87%;
+  ascent-override: 106.9%;
+  descent-override: 40.23%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Rajdhani Fallback';
+  src: local('Arial Bold'), local('Arial'), local('Liberation Sans Bold'), local('Liberation Sans');
+  font-weight: 700 800;
+  size-adjust: 88%;
+  ascent-override: 105.68%;
+  descent-override: 39.77%;
+  line-gap-override: 0%;
+}
+</style>
+<link rel="stylesheet" href="../assets/tool-page.css">
+<link rel="stylesheet" href="../assets/tools.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="../assets/tools.css"></noscript>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://dogweb.lat/"},{"@type":"ListItem","position":2,"name":"Herramientas gratis","item":"https://dogweb.lat/herramientas/"},{"@type":"ListItem","position":3,"name":"Ticket promedio","item":"https://dogweb.lat/herramientas/simulador-ticket-promedio.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Simulador de Ticket Promedio","url":"https://dogweb.lat/herramientas/simulador-ticket-promedio.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"es-CO","isAccessibleForFree":true,"description":"Calcule cuánto puede subir su ticket promedio con tres estructuras de combo y adicionales, sin tocar el precio de su producto principal.","offers":{"@type":"Offer","price":"0","priceCurrency":"COP"},"provider":{"@type":"Organization","name":"DogWeb","url":"https://dogweb.lat/","telephone":"+57-333-745-0634"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cuánto puede subir el ticket realmente?","acceptedAnswer":{"@type":"Answer","text":"Depende de cuánto margen tenga para armar el adicional y de qué tan visible esté el combo. Un piloto de dos semanas con una sola estructura dice más que cualquier proyección."}},{"@type":"Question","name":"¿Sirve para servicios y no solo para comida?","acceptedAnswer":{"@type":"Answer","text":"Sí. En servicios el combo es un paquete: sesión + seguimiento, consulta + informe, instalación + mantenimiento. La lógica es la misma."}},{"@type":"Question","name":"¿No espanta a los clientes subir el ticket?","acceptedAnswer":{"@type":"Answer","text":"No si el adicional resuelve algo. El cliente no paga más por lo mismo: paga por una versión más completa. Lo que molesta es el cobro extra sin valor visible."}},{"@type":"Question","name":"¿Cómo empiezo sin cambiar toda la carta?","acceptedAnswer":{"@type":"Answer","text":"Con un solo combo, en una sola franja horaria, durante dos semanas. Se mide y se decide con datos."}}]}</script>
+</head>
+<body>
+<div class="tp-topbar">DIAGNÓSTICO GRATUITO &middot; <b>RESULTADO INMEDIATO</b><span class="tp-hide-sm"> &middot; BOGOTÁ, COLOMBIA</span></div>
+<header class="tp-header" id="tpHeader">
+  <div class="tp-header-in">
+    <a class="tp-logo" href="../index.html"><span>Dog</span>Web</a>
+    <nav aria-label="Principal"><ul class="tp-nav"><li><a href="../index.html">Inicio</a></li><li><a href="index.html" class="is-active">Herramientas</a></li><li><a href="../index.html#servicios">Servicios</a></li><li><a href="../blog.html">Blog</a></li></ul></nav>
+    <a class="tp-cta" href="https://wa.me/573337450634?text=Hola%20Alejandro%2C%20quiero%20mi%20diagn%C3%B3stico%20gratuito" target="_blank" rel="noopener">WhatsApp</a>
+    <button class="tp-nav-toggle" type="button" aria-expanded="false" aria-controls="tpHeader" data-nav-toggle>MENÚ</button>
+  </div>
+</header>
+<nav class="tp-crumbs" aria-label="Ruta"><a href="../index.html">Inicio</a><span>&rsaquo;</span><a href="index.html">Herramientas gratis</a><span>&rsaquo;</span><span style="opacity:.9;color:#0F172A">Ticket promedio</span></nav>
+<section class="tp-hero">
+  <div class="tp-hero-in">
+    <span class="tp-eyebrow">Herramienta gratuita &middot; 5 minutos</span>
+    <h1>Suba el ticket promedio <em>sin subir precios</em></h1>
+    <p class="tp-lead">Tres estructuras de combo y un cálculo simple: cuánto puede subir su ticket si ordena los adicionales en lugar de improvisarlos cada día.</p>
+    <ul class="tp-chips"><li>4 campos</li><li>Cálculo en COP</li><li>Aplica a comercio y servicios</li></ul>
+    <div class="tp-hero-actions">
+      <a class="tp-btn tp-btn-primary" href="#tp-tool">Usar la herramienta &rarr;</a>
+      <a class="tp-btn tp-btn-ghost" href="https://wa.me/573337450634?text=Hola%20Alejandro%2C%20quiero%20mi%20diagn%C3%B3stico%20gratuito" target="_blank" rel="noopener">Prefiero hablar con alguien</a>
+    </div>
+  </div>
+</section>
+<main>
+<section class="dw-tools" id="tp-tool" data-tool-page="ticket" data-webhook="">
+  <div class="dw-tools-inner">
+    <div class="dw-tool-work">
+      <div class="dw-tool-work-head">
+        <div><h2 id="tp-title">Simulador de Ticket Promedio</h2><p id="tp-sub">Combos y adicionales para vender más sin bajar margen.</p></div>
+      </div>
+      <form id="tp-form" novalidate></form>
+      <div class="dw-tool-result" id="tp-result" aria-live="polite" hidden></div>
+      <div class="dw-tool-status" id="tp-status" role="status"></div>
+      <input type="hidden" name="access_key" value="c5cdb094-a9cd-4e68-9041-2fafe475fff6">
+      <noscript><p style="margin:.9rem 0 0;font-size:.9rem;color:#5B6472">Active JavaScript para usar la calculadora, o escríbanos por <a href="https://wa.me/573337450634">WhatsApp</a>.</p></noscript>
+    </div>
+  </div>
+</section>
+<section class="tp-section">
+<p class="tp-kicker">El método</p><h2>Cómo se calcula</h2>
+<p>El simulador no inventa demanda: proyecta el efecto de ordenar lo que ya vende.</p><p style="background:#fff;border:1px solid rgba(15,23,42,.12);border-radius:12px;padding:.9rem 1rem;font:600 .92rem Consolas,'Courier New',monospace;color:#0F2C59;">Ticket potencial = ticket actual × (1 + uplift)</p>
+<div class="tp-table-wrap"><table class="tp-table"><thead><tr><th>Situación</th><th>Uplift usado</th><th>Lectura</th></tr></thead><tbody><tr><td><b>Sin adicionales estructurados</b></td><td>25 %</td><td>Todo el crecimiento está disponible: nadie está ofreciendo el siguiente producto</td></tr><tr><td><b>Adicionales sin estructura</b></td><td>25 %</td><td>Se ofrece a veces, depende de quién atiende</td></tr><tr><td><b>Combos ya definidos</b></td><td>12 %</td><td>Ya captura parte del potencial; el trabajo es afinar mix y margen</td></tr></tbody></table></div><p style="font-size:.82rem;color:#5B6472;">El uplift es una referencia de trabajo, no una garantía. Con ticket base de $25.000, un uplift del 25 % proyecta $31.250 por venta. Se valida con un piloto de dos semanas y se ajusta con sus datos.</p>
+</section>
+<section class="tp-section">
+<p class="tp-kicker">Estructuras</p><h2>Las tres estructuras que funcionan</h2>
+<div class="tp-grid cols-3"><article class="tp-card"><span class="tp-num">01 · ENTRADA</span><h3>Combo de entrada</h3><p>Producto principal + un adicional de bajo costo y alta percepción. Es el que se ofrece siempre, sin preguntar.</p></article><article class="tp-card"><span class="tp-num">02 · COMPARTIR</span><h3>Versión dúo</h3><p>Dos unidades o formato para compartir. Sube el ticket sin tocar el precio unitario y atrae compra en pareja.</p></article><article class="tp-card"><span class="tp-num">03 · HORA VALLE</span><h3>Promoción por franja</h3><p>Un combo con precio especial en las horas muertas. Llena capacidad instalada sin canibalizar la hora pico.</p></article></div>
+</section>
+<section class="tp-section">
+<p class="tp-kicker">Reglas</p><h2>Reglas para que el combo no se coma el margen</h2>
+<ul><li><b>Adicional de bajo costo, alta percepción.</b> Si el adicional cuesta casi lo mismo que el principal, el combo no deja margen.</li><li><b>Precio ancla visible.</b> El cliente debe ver el precio del combo junto al de sus partes, no en lugar de ellas.</li><li><b>Nunca descuente el producto principal.</b> El descuento vive en el adicional o en la franja horaria, no en el producto que sostiene el negocio.</li><li><b>Mida el mix.</b> Cuántos combos salen por cada 10 ventas. Si no sube en dos semanas, el combo está mal ubicado en la carta.</li></ul>
+</section>
+<section class="tp-section">
+<p class="tp-kicker">Medición</p><h2>Qué medir después del piloto</h2>
+<p>Tres números: ticket promedio, porcentaje de ventas con adicional y margen por combo. Si el ticket sube pero el margen baja, el combo está regalando valor en lugar de crearlo.</p><p>Para comercio con muchos ítems, el siguiente paso natural es un catálogo digital con los combos ya armados y pedido por WhatsApp. Para servicios, una landing que ofrezca el paquete completo en lugar del servicio suelto.</p>
+<p><a href="../marketing-digital-para-restaurantes.html">Marketing para restaurantes</a> &middot; <a href="../index.html#servicios">Servicios DogWeb</a></p>
+</section><section class="tp-section" id="faq">
+  <p class="tp-kicker">Preguntas frecuentes</p>
+  <h2>Lo que preguntan antes de usar la herramienta</h2>
+  <div class="tp-faq"><details><summary>¿Cuánto puede subir el ticket realmente?</summary><div class="tp-faq-body">Depende de cuánto margen tenga para armar el adicional y de qué tan visible esté el combo. Un piloto de dos semanas con una sola estructura dice más que cualquier proyección.</div></details><details><summary>¿Sirve para servicios y no solo para comida?</summary><div class="tp-faq-body">Sí. En servicios el combo es un paquete: sesión + seguimiento, consulta + informe, instalación + mantenimiento. La lógica es la misma.</div></details><details><summary>¿No espanta a los clientes subir el ticket?</summary><div class="tp-faq-body">No si el adicional resuelve algo. El cliente no paga más por lo mismo: paga por una versión más completa. Lo que molesta es el cobro extra sin valor visible.</div></details><details><summary>¿Cómo empiezo sin cambiar toda la carta?</summary><div class="tp-faq-body">Con un solo combo, en una sola franja horaria, durante dos semanas. Se mide y se decide con datos.</div></details></div>
+</section>
+<section class="tp-section">
+  <p class="tp-kicker">Siga midiendo</p>
+  <h2>Las otras herramientas gratuitas</h2>
+  <div class="tp-links"><a class="tp-link" href="visibilidad-local-google-maps.html"><b>01 · Visibilidad local</b>Checklist de Google Maps y SEO en su zona</a><a class="tp-link" href="calculadora-fuga-respuesta-whatsapp.html"><b>02 · Fuga por demora</b>Cuánto pierde al responder tarde por WhatsApp</a><a class="tp-link" href="web-landing-o-catalogo.html"><b>03 · Web, landing o catálogo</b>Qué pieza necesita según cómo compran sus clientes</a><a class="tp-link" href="checklist-vision-ia-operacion.html"><b>04 · Visión IA</b>Convertir video en datos operativos</a></div>
+  <p style="margin-top:1rem;font-size:.88rem;color:#5B6472;">Ver también: <a href="../marketing-digital-para-restaurantes.html">Marketing para restaurantes</a> &middot; <a href="../index.html#servicios">Servicios DogWeb</a> &middot; <a href="index.html">todas las herramientas</a></p>
+</section>
+<section class="tp-band">
+  <div class="tp-band-in">
+    <h2>¿Quiere el diagnóstico completo, con su caso real?</h2>
+    <p>15 minutos por WhatsApp o videollamada. Revisamos el resultado de la herramienta, el estado de su captación y el siguiente paso concreto. Sin costo y sin compromiso.</p>
+    <div class="tp-band-actions">
+      <a class="tp-btn tp-btn-primary" href="https://wa.me/573337450634?text=Hola%20Alejandro%2C%20hice%20la%20herramienta%20gratuita%20y%20quiero%20el%20diagn%C3%B3stico%20completo" target="_blank" rel="noopener">Agendar diagnóstico gratis</a>
+      <a class="tp-btn tp-btn-ghost" href="index.html">Ver las 5 herramientas</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="tp-footer">
+  <p>&copy; 2026 DogWeb &middot; Bogotá, Colombia &middot; Alejandro Piraquive</p>
+  <nav aria-label="Pie">
+    <a href="../index.html">Inicio</a>
+    <a href="index.html">Herramientas gratis</a>
+    <a href="../blog.html">Blog</a>
+    <a href="../index.html#servicios">Servicios</a>
+    <a href="https://serviciosapc.site" target="_blank" rel="noopener">serviciosapc.site</a>
+  </nav>
+</footer>
+<script src="../assets/tools-data.js" defer></script>
+<script src="../assets/tool-page.js" defer></script>
+<script>
+(function(){
+  var h=document.getElementById('tpHeader'),b=document.querySelector('[data-nav-toggle]');
+  if(!h||!b)return;
+  b.addEventListener('click',function(){var o=h.classList.toggle('is-open');b.setAttribute('aria-expanded',o?'true':'false');});
+})();
+</script>
+</body>
+</html>

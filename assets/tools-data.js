@@ -1,21 +1,7 @@
-/* DOGWEB · Herramientas gratuitas B2B — JS vanilla, sin librerías ni CDNs */
-(function () {
+/* DOGWEB - Datos compartidos de las 5 herramientas gratuitas (fuente unica).
+   Lo consumen las landings /herramientas/*.html a traves de assets/tool-page.js. */
+window.DW_TOOLS = (function () {
   'use strict';
-  var root = document.getElementById('herramientas-gratis');
-  if (!root) return;
-
-  var WA = '573337450634';
-  var keyInput = document.querySelector('#contactFormDogweb input[name="access_key"]');
-  var accessKey = keyInput ? keyInput.value : '';
-  var webhook = root.getAttribute('data-webhook') || '';
-  var work = document.getElementById('dw-tool-work');
-  var form = document.getElementById('dw-tool-form');
-  var result = document.getElementById('dw-tool-result');
-  var titleEl = document.getElementById('dw-tool-work-title');
-  var subEl = document.getElementById('dw-tool-work-sub');
-  var statusEl = document.getElementById('dw-tool-status');
-  var current = null;
-
   function esc(v) {
     return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -165,105 +151,39 @@
     }
   };
 
-  function fieldHTML(f) {
-    var id = 'dwf-' + f.name;
-    var label = '<label for="' + id + '">' + esc(f.label) + '</label>';
-    if (f.type === 'select') {
-      var opts = '<option value="">Seleccione…</option>' + f.options.map(function (o) {
-        return '<option value="' + esc(o) + '">' + esc(o) + '</option>';
-      }).join('');
-      return '<div class="dw-field">' + label + '<select id="' + id + '" name="' + esc(f.name) + '">' + opts + '</select></div>';
-    }
-    return '<div class="dw-field">' + label + '<input id="' + id + '" name="' + esc(f.name) + '" type="' + esc(f.type) + '" placeholder="' + esc(f.placeholder || '') + '"' + (f.type === 'number' ? ' min="0" step="any"' : '') + '></div>';
-  }
 
-  function openTool(key) {
-    var t = TOOLS[key];
-    if (!t) return;
-    current = key;
-    titleEl.textContent = t.title;
-    subEl.textContent = t.sub;
-    form.innerHTML = t.fields.map(fieldHTML).join('') +
-      '<button class="dw-tool-submit" type="submit">Ver mi diagnóstico →</button>';
-    result.hidden = true;
-    result.innerHTML = '';
-    statusEl.textContent = '';
-    work.hidden = false;
-    if (window.matchMedia && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      work.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } else {
-      work.scrollIntoView();
-    }
-    var first = form.querySelector('input,select');
-    if (first) first.focus({ preventScroll: true });
-  }
+  var WA = '573337450634';
 
-  root.addEventListener('click', function (e) {
-    var card = e.target.closest('[data-open]');
-    if (card) { openTool(card.getAttribute('data-open')); return; }
-    if (e.target.closest('[data-close]')) {
-      work.hidden = true; current = null;
-      var c = root.querySelector('[data-open]'); if (c) c.focus();
-    }
-  });
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (!current) return;
-    var t = TOOLS[current], v = {};
-    t.fields.forEach(function (f) { var el = document.getElementById('dwf-' + f.name); v[f.name] = el ? el.value.trim() : ''; });
-    var missing = t.fields.filter(function (f) { return !v[f.name]; });
-    if (missing.length) {
-      statusEl.textContent = 'Faltan campos: ' + missing.map(function (f) { return f.label; }).join(', ');
-      var el = document.getElementById('dwf-' + missing[0].name); if (el) el.focus();
-      return;
-    }
-    var r = t.calc(v);
-    var bullets = r.bullets.map(function (b) { return '<li class="' + (b.gap ? 'is-gap' : '') + '">' + esc(b.t) + '</li>'; }).join('');
-    result.innerHTML =
-      '<div class="dw-tool-score"><b>' + esc(r.score) + '</b><span>' + esc(r.scoreLabel) + '</span></div>' +
-      '<div class="dw-tool-finding"><strong>1 fuga detectada</strong>' + r.finding + '</div>' +
-      '<ul class="dw-tool-list">' + bullets + '</ul>' +
-      '<div class="dw-tool-next">' +
-        '<p><strong>¿Quiere que lo revisemos en 15 minutos?</strong> Déjenos su WhatsApp y le enviamos este diagnóstico con el siguiente paso.</p>' +
-        '<div class="dw-field"><label for="dwf-contacto">Su WhatsApp o correo</label><input id="dwf-contacto" type="text" placeholder="+57 3xx xxx xxxx o correo@ejemplo.com"></div>' +
-        '<a class="dw-tool-wa" id="dw-tool-wa" href="#">Enviar diagnóstico y abrir WhatsApp →</a>' +
-      '</div>';
-    var link = document.getElementById('dw-tool-wa');
-    link.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(r.wa);
-    result.hidden = false;
-    var waBtn = document.getElementById('dw-tool-wa');
-    waBtn.addEventListener('click', function (ev) {
-      ev.preventDefault();
-      var contact = (document.getElementById('dwf-contacto') || {}).value || '';
-      var extra = contact.trim() ? ' Me escribo desde ' + contact.trim() + '.' : '';
-      waBtn.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(r.wa + extra);
-      sendLead(current, t, v, contact);
-      window.open(waBtn.href, '_blank', 'noopener,noreferrer');
-    });
-    form.hidden = true;
-  });
-
-  function sendLead(key, tool, values, contact) {
+  /* Envia el lead a web3forms (o al webhook n8n cuando se configure).
+     opts = {key, tool, values, contact, accessKey, webhook, statusEl, origin} */
+  function sendLead(opts) {
+    opts = opts || {};
+    var tool = opts.tool || {};
+    var values = opts.values || {};
+    var contact = opts.contact || '';
     var fd = new FormData();
-    if (accessKey) fd.append('access_key', accessKey);
-    fd.append('_subject', 'Lead Free · ' + tool.title);
+    if (opts.accessKey) fd.append('access_key', opts.accessKey);
+    fd.append('_subject', 'Lead Free - ' + (tool.title || opts.key || 'herramienta'));
     fd.append('_template', 'table');
     fd.append('_honey', '');
-    fd.append('herramienta', tool.title);
-    fd.append('origen', 'free-tool:' + key);
+    fd.append('herramienta', tool.title || '');
+    fd.append('origen', opts.origin || ('free-tool:' + (opts.key || '')));
     fd.append('sector', values.sector || values.tipo || values.marca || '');
     fd.append('zona', values.zona || '');
     fd.append('urgencia', values.tiempo || values.operativas || values.objetivo || 'media');
-    fd.append('contacto', contact || '');
+    fd.append('contacto', contact);
     Object.keys(values).forEach(function (k) { fd.append('dato_' + k, values[k]); });
-    var st = document.getElementById('dw-tool-status');
-    fetch(webhook || 'https://api.web3forms.com/submit', { method: 'POST', body: fd, mode: 'cors' })
-      .then(function () { if (st) st.textContent = 'Diagnóstico registrado. Si no se abre WhatsApp, escribanos al ' + WA + '.'; })
-      .catch(function () { if (st) st.textContent = 'Registro no disponible. Escríbanos directamente al ' + WA + '.'; });
+    var st = opts.statusEl;
+    return fetch(opts.webhook || 'https://api.web3forms.com/submit', { method: 'POST', body: fd, mode: 'cors' })
+      .then(function () {
+        if (st) st.textContent = 'Diagnostico registrado. Si no se abre WhatsApp, escribanos al ' + WA + '.';
+        return true;
+      })
+      .catch(function () {
+        if (st) st.textContent = 'Registro no disponible. Escribanos directamente al ' + WA + '.';
+        return false;
+      });
   }
 
-  var params = new URLSearchParams(location.search);
-  var h = params.get('h');
-  if (h && TOOLS[h]) openTool(h);
+  return { TOOLS: TOOLS, esc: esc, num: num, money: money, sendLead: sendLead, WA: WA };
 })();

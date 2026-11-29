@@ -12,6 +12,7 @@
 .dw-tool-card{position:relative;display:flex;flex-direction:column;text-align:left;background:#fff;border:1px solid rgba(15,23,42,.09);
   border-radius:16px;padding:1.4rem 1.15rem;cursor:pointer;box-shadow:0 6px 20px rgba(15,23,42,.045);
   transition:transform 260ms var(--dw-ease),opacity 200ms var(--dw-ease),box-shadow 260ms var(--dw-ease);}
+a.dw-tool-card{text-decoration:none;color:inherit;}
 .dw-tool-card:hover,.dw-tool-card:focus-visible{transform:translateY(-4px);box-shadow:0 14px 30px rgba(15,23,42,.09);outline:none;}
 .dw-tool-card:focus-visible{border-color:var(--dw-navy);}
 .dw-tool-num{font:700 11px Consolas,'Courier New',monospace;letter-spacing:.12em;color:var(--dw-navy);opacity:.8;}

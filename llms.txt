@@ -65,3 +65,11 @@
 
 ---
 DogWeb · dogweb.lat · Bogotá, Colombia
+
+## Herramientas gratuitas (una pagina por recurso)
+- /herramientas/ : indice de las 5 herramientas gratis de diagnostico B2B
+- /herramientas/visibilidad-local-google-maps.html : checklist de visibilidad local en Google Maps
+- /herramientas/calculadora-fuga-respuesta-whatsapp.html : calculadora de fuga por demora en respuesta
+- /herramientas/web-landing-o-catalogo.html : evaluador web, landing o catalogo digital
+- /herramientas/checklist-vision-ia-operacion.html : checklist de operacion con vision IA (Hikvision / Dahua)
+- /herramientas/simulador-ticket-promedio.html : simulador de ticket promedio y combos
