@@ -3843,6 +3843,7 @@ function closeMenu() {
 </script>
 <script>
 /* REVEAL-ON-SCROLL (emil-design-eng + Agente 3D) */
+window.addEventListener('load', function () {
 (function () {
   var els = document.querySelectorAll('.svc-card, .card, .process-step, .blog-card, .ecosystem-section, .testimonial-section, .why-section, .faq-section, .eco-step, .why-item, .contact-section');
   if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -3859,6 +3860,7 @@ function closeMenu() {
   }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
   els.forEach(function (el) { io.observe(el); });
 })();
+}, { once: true });
 </script>
 <script>
 /* SHOWROOM: solo un video a la vez */
@@ -4352,7 +4354,7 @@ window.addEventListener('load', function () {
     stop();
     if (reduced || !inView || document.hidden) { render(); return; }
     render();
-    timer = window.setInterval(function () { tick++; render(); }, 260);
+    timer = window.setInterval(function () { tick++; render(); }, 500);
   }
 
   window.addEventListener('scroll', function () {
