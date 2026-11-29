@@ -3990,19 +3990,23 @@ if ('serviceWorker' in navigator) {
     scrollTimer = setTimeout(checkScroll, 200);
   }, { passive: true });
 
-  /* ── Outbound Link Tracker ── */
-  var outboundLinks = document.querySelectorAll('a[href^="http"]:not([href*="dogweb.lat"]):not([href*="wa.me"]):not([href*="api.whatsapp"])');
-  outboundLinks.forEach(function(link) {
-    link.addEventListener('click', function() {
-      if (typeof gtag === 'function') {
-        gtag('event', 'outbound_click', {
-          event_category: 'navigation',
-          event_label: link.href,
-          transport_type: 'beacon'
-        });
-      }
+  /* Outbound Link Tracker (deferred) */
+  function initOutbound() {
+    var outboundLinks = document.querySelectorAll('a[href^="http"]:not([href*="dogweb.lat"]):not([href*="wa.me"]):not([href*="api.whatsapp"])');
+    outboundLinks.forEach(function(link) {
+      link.addEventListener('click', function() {
+        if (typeof gtag === 'function') {
+          gtag('event', 'outbound_click', {
+            event_category: 'navigation',
+            event_label: link.href,
+            transport_type: 'beacon'
+          });
+        }
+      });
     });
-  });
+  }
+  if (document.readyState === 'complete') { initOutbound(); }
+  else { window.addEventListener('load', initOutbound, { once: true }); }
 
 })();
 </script>
