@@ -4051,17 +4051,10 @@ if ('serviceWorker' in navigator) {
       }
       requestAnimationFrame(paint);
     }
-    sizeCanvas(); makeFlakes();
+    function initSnow() { sizeCanvas(); makeFlakes(); if (reduced) { ctx.clearRect(0, 0, W, H); for (var j = 0; j < 40; j++) { ctx.beginPath(); ctx.arc(Math.random()*W, Math.random()*H, Math.random()*1.5+.5, 0, Math.PI*2); ctx.fillStyle = 'rgba(56,189,248,.25)'; ctx.fill(); } } else { requestAnimationFrame(paint); } }
     window.addEventListener('resize', function () { sizeCanvas(); makeFlakes(); }, { passive: true });
-    if (reduced) {
-      ctx.clearRect(0, 0, W, H);
-      for (var j = 0; j < 40; j++) {
-        ctx.beginPath(); ctx.arc(Math.random()*W, Math.random()*H, Math.random()*1.5+.5, 0, Math.PI*2);
-        ctx.fillStyle = 'rgba(56,189,248,.25)'; ctx.fill();
-      }
-    } else {
-      requestAnimationFrame(paint);
-    }
+    if (document.readyState === 'complete') { requestAnimationFrame(initSnow); }
+    else { window.addEventListener('load', function () { requestAnimationFrame(initSnow); }, { once: true }); }
   }
 
   /* ---------- ARBOL ASCII (adaptado del estudio) ---------- */
