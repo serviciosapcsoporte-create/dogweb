@@ -4007,6 +4007,7 @@ if ('serviceWorker' in navigator) {
 </script>
 <script>
 /* === DOGWEB NIEVE + ASCII PASIVO (web-builder) === */
+window.addEventListener('load', function () {
 (function () {
   'use strict';
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -4166,6 +4167,7 @@ if ('serviceWorker' in navigator) {
     });
   });
 })();
+}, { once: true });
 </script>
 <script>
 /* === ESCENA ARBOL + 4 PERROS (pasiva, sin reflow en scroll) === */
