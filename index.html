@@ -2213,17 +2213,19 @@ footer {
     send_page_view: true,
     cookie_flags: 'SameSite=None;Secure'
   });
-  /* Carga diferida del script de GTM para no bloquear el hilo principal inicial */
+  /* Carga diferida del script de GTM: solo tras interaccion o tras 8 s, para no bloquear carga inicial */
   function loadGtag() {
     if (window.__gtagLoaded) return;
     window.__gtagLoaded = true;
+    ['scroll','click','touchstart','keydown'].forEach(function (ev) { window.removeEventListener(ev, loadGtagTrigger); });
     var s = document.createElement('script');
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=G-EWFDLTCM8R';
     document.head.appendChild(s);
   }
-  if (document.readyState === 'complete') { setTimeout(loadGtag, 0); }
-  else { window.addEventListener('load', function () { setTimeout(loadGtag, 1500); }, { once: true }); }
+  function loadGtagTrigger() { loadGtag(); }
+  ['scroll','click','touchstart','keydown'].forEach(function (ev) { window.addEventListener(ev, loadGtagTrigger, { passive: true, once: true }); });
+  setTimeout(loadGtag, 8000);
 </script>
 
 <style>
