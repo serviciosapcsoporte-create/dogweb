@@ -3666,7 +3666,7 @@ html,body{background-color:#FAFAF8;}
         <div class="info-block">
           <h3>Contacto directo</h3>
           <p><a href="tel:+573337450634">+57-333-745-0634</a></p>
-          <p><a href="mailto:serviciosapcsoporte@gmail.com">serviciosapcsoporte@gmail.com</a></p>
+          <p><a class="dw-email-link" href="#contacto" data-u="serviciosapcsoporte" data-d="gmail.com" rel="nofollow">Escríbanos por correo</a></p>
         </div>
         <div class="info-block">
           <h3>Síguenos</h3>
@@ -4715,6 +4715,18 @@ if ('serviceWorker' in navigator) {
   new IntersectionObserver(function(es){
     es.forEach(function(e){ sec.classList.toggle('is-paused', !e.isIntersecting); });
   },{threshold:0.05}).observe(sec);
+})();
+</script>
+<!-- DOGWEB-EMAIL-SAFE: ensambla el correo en cliente para que Cloudflare no inyecte email-decode.min.js (render-blocking) -->
+<script>
+(function(){
+  var a=document.querySelector('.dw-email-link');
+  if(!a)return;
+  var u=a.getAttribute('data-u'), d=a.getAttribute('data-d');
+  if(!u||!d)return;
+  var addr=u+String.fromCharCode(64)+d;
+  a.setAttribute('href','mailto:'+addr);
+  a.textContent=addr;
 })();
 </script>
 </body>
