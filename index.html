@@ -2204,8 +2204,7 @@ footer {
 }
 
 </style>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-EWFDLTCM8R"></script>
+<!-- Google tag (gtag.js) - cargado de forma diferida -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -2214,6 +2213,17 @@ footer {
     send_page_view: true,
     cookie_flags: 'SameSite=None;Secure'
   });
+  /* Carga diferida del script de GTM para no bloquear el hilo principal inicial */
+  function loadGtag() {
+    if (window.__gtagLoaded) return;
+    window.__gtagLoaded = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-EWFDLTCM8R';
+    document.head.appendChild(s);
+  }
+  if (document.readyState === 'complete') { setTimeout(loadGtag, 0); }
+  else { window.addEventListener('load', function () { setTimeout(loadGtag, 1500); }, { once: true }); }
 </script>
 
 <style>
