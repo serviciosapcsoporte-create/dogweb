@@ -3,6 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- DOGWEB-FRAME-BUSTER: mitigacion de clickjacking cuando no se pueden fijar headers -->
+<script>
+(function () {
+  if (window.self === window.top) return;
+  try { window.top.location = window.self.location; }
+  catch (e) { document.documentElement.style.display = 'none'; }
+})();
+</script>
 <!-- DOGWEB-TOOLS-REDIRECT: enlaces viejos /?h=clave ahora viven en /herramientas/ -->
 <script>
 (function(){
