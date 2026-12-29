@@ -210,17 +210,55 @@
 </section>
 <main>
 <section class="tp-section" id="herramientas">
-  <p class="tp-kicker">Elija por dónde empezar</p>
-  <h2>Qué mide cada herramienta</h2>
-  <p style="max-width:720px;color:#5B6472">Si no sabe cuál usar, empiece por la 01 y la 02: miden si la demanda existe y si se está perdiendo. Las otras tres trabajan sobre la conversión y la operación.</p>
-  <div class="tp-grid cols-3" style="margin-top:1.2rem">
-    <a class="tp-card" id="tool-visibilidad" data-tool-id="visibilidad" data-tool-name="Checklist de Visibilidad Local y Google Maps" href="visibilidad-local-google-maps.html" style="text-decoration:none;display:block"><span class="tp-num">01 &middot; VISIBILIDAD LOCAL</span><h3>Checklist de Visibilidad Local y Google Maps</h3><p>Revise en 5 minutos si su negocio aparece en Google Maps y en las b?squedas de su zona.</p><span style="font:700 10px Consolas,'Courier New',monospace;letter-spacing:.1em;color:#0F2C59">ABRIR &rarr;</span></a>
-    <a class="tp-card" id="tool-fuga" data-tool-id="fuga" data-tool-name="Calculadora de Fuga por Demora en Respuesta" href="calculadora-fuga-respuesta-whatsapp.html" style="text-decoration:none;display:block"><span class="tp-num">02 &middot; FUGA POR DEMORA</span><h3>Calculadora de Fuga por Demora en Respuesta</h3><p>Calcule en 30 segundos cu?ntas conversaciones y cu?nto dinero se enfr?an por responder tarde en WhatsApp.</p><span style="font:700 10px Consolas,'Courier New',monospace;letter-spacing:.1em;color:#0F2C59">ABRIR &rarr;</span></a>
-    <a class="tp-card" id="tool-web" data-tool-id="web" data-tool-name="Evaluador: ?Web, Landing o Cat?logo?" href="web-landing-o-catalogo.html" style="text-decoration:none;display:block"><span class="tp-num">03 &middot; WEB, LANDING O CAT?LOGO</span><h3>Evaluador: ?Web, Landing o Cat?logo?</h3><p>Cuatro preguntas para saber si su negocio necesita una landing de captaci?n, un cat?logo digital o una web completa.</p><span style="font:700 10px Consolas,'Courier New',monospace;letter-spacing:.1em;color:#0F2C59">ABRIR &rarr;</span></a>
-    <a class="tp-card" id="tool-vision" data-tool-id="vision" data-tool-name="Checklist de Operaci?n con Visi?n IA (Hikvision / Dahua)" href="checklist-vision-ia-operacion.html" style="text-decoration:none;display:block"><span class="tp-num">04 &middot; VISI?N IA</span><h3>Checklist de Operaci?n con Visi?n IA (Hikvision / Dahua)</h3><p>Sepa si sus c?maras Hikvision o Dahua pueden entregar conteo de personas, arqueo y flujo horario como datos operativos.</p><span style="font:700 10px Consolas,'Courier New',monospace;letter-spacing:.1em;color:#0F2C59">ABRIR &rarr;</span></a>
-    <a class="tp-card" id="tool-ticket" data-tool-id="ticket" data-tool-name="Simulador de Ticket Promedio" href="simulador-ticket-promedio.html" style="text-decoration:none;display:block"><span class="tp-num">05 &middot; TICKET PROMEDIO</span><h3>Simulador de Ticket Promedio</h3><p>Calcule cu?nto puede subir su ticket promedio con tres estructuras de combo y adicionales, sin tocar el precio de su producto principal.</p><span style="font:700 10px Consolas,'Courier New',monospace;letter-spacing:.1em;color:#0F2C59">ABRIR &rarr;</span></a>
+  <p class="tp-kicker">Elija por d?nde empezar</p>
+  <h2>Las 5 herramientas, en una sola vista</h2>
+  <p style="max-width:720px;color:#5B6472">Seleccione una herramienta, responda 4 campos y vea el resultado aqu? mismo. Sin registro y sin salir de esta p?gina.</p>
+
+  <div class="dw-tool-tabs" role="tablist" aria-label="Herramientas gratuitas" style="display:flex;flex-wrap:wrap;gap:.6rem;margin:1.2rem 0 1rem;">
+    <button type="button" role="tab" class="dw-tab is-active" data-tool-id="visibilidad" data-tool-name="Checklist de Visibilidad Local y Google Maps" aria-selected="true" aria-controls="dw-workspace" id="tab-visibilidad"><span class="dw-tab-num">01</span><span class="dw-tab-label">Visibilidad local</span></button>
+    <button type="button" role="tab" class="dw-tab" data-tool-id="fuga" data-tool-name="Calculadora de Fuga por Demora en Respuesta" aria-selected="false" aria-controls="dw-workspace" id="tab-fuga" tabindex="-1"><span class="dw-tab-num">02</span><span class="dw-tab-label">Fuga por demora</span></button>
+    <button type="button" role="tab" class="dw-tab" data-tool-id="web" data-tool-name="Evaluador: ?Web, Landing o Cat?logo?" aria-selected="false" aria-controls="dw-workspace" id="tab-web" tabindex="-1"><span class="dw-tab-num">03</span><span class="dw-tab-label">Web, landing o cat?logo</span></button>
+    <button type="button" role="tab" class="dw-tab" data-tool-id="vision" data-tool-name="Checklist de Operaci?n con Visi?n IA (Hikvision / Dahua)" aria-selected="false" aria-controls="dw-workspace" id="tab-vision" tabindex="-1"><span class="dw-tab-num">04</span><span class="dw-tab-label">Visi?n IA</span></button>
+    <button type="button" role="tab" class="dw-tab" data-tool-id="ticket" data-tool-name="Simulador de Ticket Promedio" aria-selected="false" aria-controls="dw-workspace" id="tab-ticket" tabindex="-1"><span class="dw-tab-num">05</span><span class="dw-tab-label">Ticket promedio</span></button>
   </div>
+
+  <div class="dw-tool-work" id="dw-workspace" role="tabpanel" aria-labelledby="tab-visibilidad">
+    <div class="dw-tool-work-head">
+      <div>
+        <p class="dw-tools-eyebrow" id="dw-tool-num" style="margin-bottom:.5rem;">01 &middot; VISIBILIDAD LOCAL</p>
+        <h3 id="dw-tool-title" style="font-family:'Plus Jakarta Sans','PJS Fallback',sans-serif;font-size:1.35rem;margin:0 0 .3rem;color:#0F172A;">Checklist de Visibilidad Local y Google Maps</h3>
+        <p id="dw-tool-sub" style="margin:0;color:#5B6472;font-size:.9rem;">5 minutos para saber si su negocio aparece cuando lo buscan en su zona.</p>
+      </div>
+    </div>
+    <form id="dw-form" class="dw-tool-fields" novalidate></form>
+    <div id="dw-form-actions" style="margin-top:1.1rem;display:flex;align-items:center;gap:.9rem;flex-wrap:wrap;">
+      <button class="dw-tool-submit" type="submit" form="dw-form" id="dw-submit">Ver mi diagn?stico &rarr;</button>
+      <span id="dw-form-note" style="font:600 10px Consolas,'Courier New',monospace;color:#5B6472;letter-spacing:.04em;">4 campos &middot; sin registro &middot; resultado inmediato</span>
+    </div>
+    <p id="dw-status" class="dw-tool-status" aria-live="polite"></p>
+    <div id="dw-result" class="dw-tool-result" hidden></div>
+  </div>
+
+  <p class="dw-tools-cta" style="margin-top:1.25rem;">?Prefiere abrirla en p?gina propia? <a href="visibilidad-local-google-maps.html" id="dw-open-page">Abrir esta herramienta &rarr;</a></p>
 </section>
+
+<style>
+/* Hub una sola URL (scope local) */
+.dw-tab{appearance:none;background:#fff;border:1px solid rgba(15,23,42,.14);border-radius:10px;padding:.65rem .9rem;cursor:pointer;
+  display:inline-flex;align-items:center;gap:.55rem;color:#0F172A;font:600 12px 'Inter','Inter Fallback',sans-serif;
+  transition:transform 160ms cubic-bezier(0.23,1,0.32,1),opacity 160ms cubic-bezier(0.23,1,0.32,1);}
+.dw-tab:hover{transform:translateY(-2px);}
+.dw-tab:active{transform:scale(0.97);}
+.dw-tab:focus-visible{outline:3px solid rgba(15,44,89,.35);outline-offset:2px;}
+.dw-tab.is-active{border-color:#0F2C59;box-shadow:0 6px 18px rgba(15,44,89,.08);}
+.dw-tab-num{font:700 10px Consolas,'Courier New',monospace;letter-spacing:.08em;color:#0F2C59;background:rgba(15,44,89,.07);border-radius:6px;padding:.2rem .4rem;min-width:1.6rem;text-align:center;}
+.dw-tab.is-active .dw-tab-num{background:#0F2C59;color:#fff;}
+.dw-tab-label{line-height:1.2;text-align:left;}
+#dw-workspace.dw-work{transition:opacity 200ms cubic-bezier(0.23,1,0.32,1);}
+@media (prefers-reduced-motion:reduce){.dw-tab,#dw-workspace.dw-work{transition:none!important;transform:none!important;}}
+@media (max-width:640px){.dw-tab{flex:1 1 calc(50% - .6rem);justify-content:flex-start;}}
+@media (max-width:420px){.dw-tab{flex:1 1 100%;}}
+</style>
 <section class="tp-section">
   <p class="tp-kicker">Cómo funcionan</p>
   <h2>Tres pasos, sin registro</h2>
@@ -258,26 +296,176 @@
   </nav>
 </footer>
 <script src="../assets/tools-data.js" defer></script>
-<script src="../assets/tool-page.js" defer></script>
 <script>
 (function(){
   var h=document.getElementById('tpHeader'),b=document.querySelector('[data-nav-toggle]');
   if(h&&b){b.addEventListener('click',function(){var o=h.classList.toggle('is-open');b.setAttribute('aria-expanded',o?'true':'false');});}
+
   function track(event, params){
     try{var payload=Object.assign({event:event},params||{});window.dataLayer=window.dataLayer||[];window.dataLayer.push(payload);
       if(typeof window.gtag==='function') window.gtag('event',event,params||{});
-      if(typeof window.fbq==='function'){var map={ViewContent:'ViewContent',tool_click:'ViewContent',select_tool:'ViewContent',tool_completed:'Lead'};var fb=map[event]||'CustomEvent'; if(fb==='CustomEvent') window.fbq('trackCustom',event,params||{}); else window.fbq('track',fb,params||{});} }
+      if(typeof window.fbq==='function'){var map={ViewContent:'ViewContent',tool_click:'ViewContent',select_tool:'ViewContent',tool_completed:'Lead',tool_cta_whatsapp:'Contact'};var fb=map[event]||'CustomEvent'; if(fb==='CustomEvent') window.fbq('trackCustom',event,params||{}); else window.fbq('track',fb,params||{});} }
     catch(e){}
   }
-  function fireView(){ track('ViewContent',{content_type:'tool_hub',content_name:'Herramientas gratis DogWeb',page:location.pathname}); }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',fireView); else fireView();
-  document.addEventListener('click',function(e){
-    var a=e.target && e.target.closest ? e.target.closest('[data-tool-id]') : null;
-    if(!a) return;
-    var id=a.getAttribute('data-tool-id')||''; var name=a.getAttribute('data-tool-name')||'';
-    track('select_tool',{tool_id:id,tool_name:name,source:'hub'});
-    track('tool_click',{tool_id:id,tool_name:name,source:'hub'});
-  }, true);
+
+  var META={
+    visibilidad:{num:'01 \u00b7 VISIBILIDAD LOCAL', page:'visibilidad-local-google-maps.html'},
+    fuga:{num:'02 \u00b7 FUGA POR DEMORA', page:'calculadora-fuga-respuesta-whatsapp.html'},
+    web:{num:'03 \u00b7 WEB, LANDING O CAT\u00c1LOGO', page:'web-landing-o-catalogo.html'},
+    vision:{num:'04 \u00b7 VISI\u00d3N IA', page:'checklist-vision-ia-operacion.html'},
+    ticket:{num:'05 \u00b7 TICKET PROMEDIO', page:'simulador-ticket-promedio.html'}
+  };
+  var order=['visibilidad','fuga','web','vision','ticket'];
+  var current='visibilidad', started=false, values={};
+
+  function qsTool(){
+    try{var u=new URL(location.href); var q=u.searchParams.get('tool'); if(q && META[q]) return q;
+      var m=(location.hash||'').replace(/^#/, ''); if(m.indexOf('tool=')===0) m=m.slice(5); if(META[m]) return m; }catch(e){}
+    return 'visibilidad';
+  }
+  function setState(id, push){
+    var url=new URL(location.href); url.searchParams.set('tool', id); url.hash='tool='+id;
+    if(push) history.pushState({tool:id},'',url); else history.replaceState({tool:id},'',url);
+  }
+
+  function getTool(id){ var D=window.DW_TOOLS; return D && D.TOOLS ? D.TOOLS[id] : null; }
+  function esc(v){ var D=window.DW_TOOLS; return D ? D.esc(v) : String(v==null?'':v); }
+
+  function fieldHTML(f){
+    var id='dwf-'+f.name;
+    var label='<label for="'+id+'">'+esc(f.label)+'</label>';
+    if(f.type==='select'){
+      var opts='<option value="">Seleccione\u2026</option>'+f.options.map(function(o){return '<option value="'+esc(o)+'">'+esc(o)+'</option>';}).join('');
+      return '<div class="dw-field">'+label+'<select id="'+id+'" name="'+esc(f.name)+'" data-label="'+esc(f.label)+'">'+opts+'</select></div>';
+    }
+    return '<div class="dw-field">'+label+'<input id="'+id+'" name="'+esc(f.name)+'" data-label="'+esc(f.label)+'" type="'+esc(f.type)+'" placeholder="'+esc(f.placeholder||'')+'"'+(f.type==='number'?' min="0" step="any" inputmode="numeric"':'')+'></div>';
+  }
+
+  function renderTool(id, opts){
+    opts=opts||{};
+    var tool=getTool(id); if(!tool) return;
+    current=id; started=false; values={};
+    var meta=META[id]||{};
+    var num=document.getElementById('dw-tool-num');
+    var title=document.getElementById('dw-tool-title');
+    var sub=document.getElementById('dw-tool-sub');
+    var form=document.getElementById('dw-form');
+    var note=document.getElementById('dw-form-note');
+    var status=document.getElementById('dw-status');
+    var result=document.getElementById('dw-result');
+    var open=document.getElementById('dw-open-page');
+    var work=document.getElementById('dw-workspace');
+    if(num) num.textContent=meta.num||'';
+    if(title) title.textContent=tool.title;
+    if(sub) sub.textContent=tool.sub||'';
+    if(form){ form.innerHTML=tool.fields.map(fieldHTML).join(''); form.hidden=false; }
+    if(note) note.textContent=tool.fields.length+' campos \u00b7 sin registro \u00b7 resultado inmediato';
+    if(status) status.textContent='';
+    if(result){ result.hidden=true; result.innerHTML=''; }
+    if(open){ open.href=meta.page||'#'; open.textContent='Abrir esta herramienta \u2192'; }
+    if(work){ work.setAttribute('aria-labelledby','tab-'+id); }
+
+    document.querySelectorAll('.dw-tab[data-tool-id]').forEach(function(tab){
+      var on=tab.getAttribute('data-tool-id')===id;
+      tab.classList.toggle('is-active', on);
+      tab.setAttribute('aria-selected', on?'true':'false');
+      tab.setAttribute('tabindex', on?'0':'-1');
+    });
+
+    setState(id, !!opts.push);
+    if(!opts.silent){
+      track('select_tool',{tool_id:id,tool_name:tool.title,source:'hub_tab'});
+      track('tool_click',{tool_id:id,tool_name:tool.title,source:'hub_tab'});
+    }
+    if(opts.focusTab){
+      var t=document.getElementById('tab-'+id); if(t) t.focus({preventScroll:true});
+    }
+  }
+
+  function bind(){
+    var form=document.getElementById('dw-form');
+    var result=document.getElementById('dw-result');
+    var status=document.getElementById('dw-status');
+    if(!form) return;
+
+    form.addEventListener('focusin', function(){
+      if(started) return; var tool=getTool(current); if(!tool) return;
+      started=true; track('tool_start',{tool_id:current,tool_name:tool.title,source:'hub_single_url'});
+    });
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var D=window.DW_TOOLS; var tool=getTool(current); if(!D||!tool) return;
+      if(!started){ started=true; track('tool_start',{tool_id:current,tool_name:tool.title,source:'hub_single_url'}); }
+      values={}; var missing=[];
+      tool.fields.forEach(function(f){ var el=document.getElementById('dwf-'+f.name); values[f.name]=el?el.value.trim():''; if(!values[f.name]) missing.push({f:f,el:el}); });
+      if(missing.length){ if(status) status.textContent='Faltan campos: '+missing.map(function(m){return m.f.label;}).join(', '); if(missing[0].el) missing[0].el.focus(); return; }
+      if(status) status.textContent='';
+      var r=tool.calc(values);
+      var bullets=r.bullets.map(function(b){ return '<li class="'+(b.gap?'is-gap':'')+'">'+D.esc(b.t)+'</li>'; }).join('');
+      result.innerHTML=
+        '<div class="dw-tool-score"><b>'+D.esc(r.score)+'</b><span>'+D.esc(r.scoreLabel)+'</span></div>'+
+        '<div class="dw-tool-finding"><strong>1 hallazgo</strong>'+r.finding+'</div>'+
+        '<ul class="dw-tool-list">'+bullets+'</ul>'+
+        '<div class="dw-tool-next">'+
+          '<p><strong>?Quiere que lo revisemos en 15 minutos?</strong> D?jenos su WhatsApp o correo y le enviamos este diagn?stico con el siguiente paso concreto.</p>'+
+          '<div class="dw-field"><label for="dw-contacto">Su WhatsApp o correo</label><input id="dw-contacto" type="text" autocomplete="email" placeholder="+57 3xx xxx xxxx o correo@empresa.com"></div>'+
+          '<div class="tp-actions">'+
+            '<a class="dw-tool-wa" id="dw-wa" href="#">Enviar diagn?stico y abrir WhatsApp &rarr;</a>'+
+            '<button type="button" class="tp-secondary" id="dw-mail">Enviarlo por correo</button>'+
+          '</div>'+
+          '<button type="button" class="tp-again" id="dw-again">Recalcular</button>'+
+        '</div>';
+      result.hidden=false; form.hidden=true;
+      track('tool_completed',{tool_id:current,tool_name:tool.title,result_score:String(r.score||''),result_label:String(r.scoreLabel||''),source:'hub_single_url'});
+
+      var waBtn=document.getElementById('dw-wa');
+      var mailBtn=document.getElementById('dw-mail');
+      var again=document.getElementById('dw-again');
+      var contactEl=document.getElementById('dw-contacto');
+      function withContact(){ var c=(contactEl&&contactEl.value||'').trim(); return r.wa + (c? ' Me escribo desde '+c+'.':''); }
+      waBtn.href='https://wa.me/'+D.WA+'?text='+encodeURIComponent(r.wa);
+      waBtn.addEventListener('click', function(ev){
+        ev.preventDefault();
+        waBtn.href='https://wa.me/'+D.WA+'?text='+encodeURIComponent(withContact());
+        track('tool_cta_whatsapp',{tool_id:current,tool_name:tool.title,source:'hub_single_url'});
+        D.sendLead({key:current,tool:tool,values:values,contact:(contactEl&&contactEl.value||'').trim(),accessKey:'',webhook:'',statusEl:status,origin:'hub-single-url:'+current});
+        window.open(waBtn.href,'_blank','noopener,noreferrer');
+      });
+      mailBtn.addEventListener('click', function(){
+        var c=(contactEl&&contactEl.value||'').trim();
+        if(!c||c.indexOf('@')===-1){ if(status) status.textContent='Escriba un correo v?lido para enviarlo por ese medio.'; if(contactEl) contactEl.focus(); return; }
+        track('tool_cta_email',{tool_id:current,tool_name:tool.title,source:'hub_single_url'});
+        D.sendLead({key:current,tool:tool,values:values,contact:c,accessKey:'',webhook:'',statusEl:status,origin:'hub-single-url-mail:'+current});
+      });
+      again.addEventListener('click', function(){ result.hidden=true; result.innerHTML=''; form.hidden=false; if(status) status.textContent=''; var first=form.querySelector('input,select'); if(first) first.focus({preventScroll:true}); });
+      if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){ result.scrollIntoView({block:'nearest'}); }
+      else { result.scrollIntoView({behavior:'smooth',block:'nearest'}); }
+    });
+
+    document.querySelectorAll('.dw-tab[data-tool-id]').forEach(function(tab){
+      tab.addEventListener('click', function(){ renderTool(tab.getAttribute('data-tool-id'), {push:false}); });
+      tab.addEventListener('keydown', function(e){
+        var idx=order.indexOf(current); if(idx<0) idx=0;
+        var next=idx;
+        if(e.key==='ArrowRight') next=(idx+1)%order.length;
+        else if(e.key==='ArrowLeft') next=(idx-1+order.length)%order.length;
+        else if(e.key==='Home') next=0;
+        else if(e.key==='End') next=order.length-1;
+        else return;
+        e.preventDefault(); renderTool(order[next], {push:false, focusTab:true});
+      });
+    });
+
+    window.addEventListener('popstate', function(){ var id=qsTool(); if(id!==current) renderTool(id,{silent:false}); });
+  }
+
+  function init(){
+    track('ViewContent',{content_type:'tool_hub',content_name:'Herramientas gratis DogWeb',page:location.pathname,tool_id:qsTool()});
+    bind();
+    renderTool(qsTool(), {silent:true});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 </script>
 </body>
