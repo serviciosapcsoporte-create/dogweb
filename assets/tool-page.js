@@ -10,7 +10,7 @@
   var tool = D.TOOLS[key];
   if (!tool) return;
 
-  var esc = D.esc, money = D.money;
+  var esc = D.esc, money = D.money, track = D.track || function () {};
   var form = document.getElementById('tp-form');
   var result = document.getElementById('tp-result');
   var status = document.getElementById('tp-status');
@@ -18,6 +18,9 @@
   var accessKey = accessKeyEl ? accessKeyEl.value : '';
   var webhook = host.getAttribute('data-webhook') || '';
   var values = {};
+  var started = false;
+
+  track('ViewContent', { content_type: 'tool', tool_id: key, tool_name: tool.title, page: location.pathname });
 
   function fieldHTML(f) {
     var id = 'tpf-' + f.name;
@@ -35,8 +38,15 @@
     '<div class="tp-form-actions"><button class="dw-tool-submit" type="submit">Ver mi diagnóstico &rarr;</button>' +
     '<span class="tp-form-note">' + tool.fields.length + ' campos &middot; sin registro &middot; resultado inmediato</span></div>';
 
+  form.addEventListener('focusin', function () {
+    if (started) return;
+    started = true;
+    track('tool_start', { tool_id: key, tool_name: tool.title });
+  });
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (!started) { started = true; track('tool_start', { tool_id: key, tool_name: tool.title }); }
     values = {};
     var missing = [];
     tool.fields.forEach(function (f) {
@@ -69,6 +79,7 @@
       '</div>';
     result.hidden = false;
     form.hidden = true;
+    track('tool_completed', { tool_id: key, tool_name: tool.title, result_score: String(r.score || ''), result_label: String(r.scoreLabel || '') });
 
     var waBtn = document.getElementById('tp-wa');
     var mailBtn = document.getElementById('tp-mail');

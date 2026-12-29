@@ -185,5 +185,21 @@ window.DW_TOOLS = (function () {
       });
   }
 
-  return { TOOLS: TOOLS, esc: esc, num: num, money: money, sendLead: sendLead, WA: WA };
+  /* Tracking CSP-safe (GTM/GA4 + Meta Pixel si existen). No carga nada externo. */
+  function track(event, params) {
+    try {
+      var payload = Object.assign({ event: event }, params || {});
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push(payload);
+      if (typeof window.gtag === 'function') window.gtag('event', event, params || {});
+      if (typeof window.fbq === 'function') {
+        var map = { ViewContent: 'ViewContent', tool_click: 'ViewContent', select_tool: 'ViewContent', tool_completed: 'Lead' };
+        var fbEvent = map[event] || 'CustomEvent';
+        if (fbEvent === 'CustomEvent') window.fbq('trackCustom', event, params || {});
+        else window.fbq('track', fbEvent, params || {});
+      }
+    } catch (e) { /* no romper la herramienta si el pixel falla */ }
+  }
+
+  return { TOOLS: TOOLS, esc: esc, num: num, money: money, sendLead: sendLead, WA: WA, track: track };
 })();
