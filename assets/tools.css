@@ -88,6 +88,9 @@ a.dw-tool-card{text-decoration:none;color:inherit;}
   .dw-tool-work{padding:1.15rem;}
   .dw-tool-card{padding:1.1rem;}
 }
+@keyframes dwResultIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.dw-tool-result:not([hidden]){animation:dwResultIn 200ms cubic-bezier(0.23,1,0.32,1)}
 @media(prefers-reduced-motion:reduce){
   .dw-tool-card,.dw-tool-work,.dw-tool-submit,.dw-tool-wa,.dw-free-link{transition:none!important;transform:none!important;}
+  .dw-tool-result:not([hidden]){animation:none!important}
 }

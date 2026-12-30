@@ -119,6 +119,9 @@ strong{font-weight:700;color:var(--tp-ink);}
   transition:transform 200ms var(--tp-ease);}
 .tp-faq details[open] summary::after{transform:rotate(45deg);}
 .tp-faq .tp-faq-body{padding:0 1rem .9rem;font-size:.9rem;color:var(--tp-muted);}
+details[open] .tp-faq-body{animation:dwFaqIn 180ms cubic-bezier(0.23,1,0.32,1)}
+@keyframes dwFaqIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){details[open] .tp-faq-body{animation:none!important}}
 
 /* enlaces cruzados */
 .tp-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.7rem;margin-top:1rem;}

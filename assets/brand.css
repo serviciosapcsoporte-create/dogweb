@@ -57,7 +57,12 @@
   .dw-card-hover{transition:transform 260ms var(--dw-ease),opacity 200ms var(--dw-ease);}
   .dw-card-hover:hover{transform:translateY(-4px);}
 }
+/* FAQ/details reveal (solo opacity/transform) */
+details[open] > :not(summary){animation:dwFaqIn 180ms cubic-bezier(0.23,1,0.32,1)}
+@keyframes dwFaqIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
 @media (prefers-reduced-motion:reduce){
   .dw-btn-primary,.dw-btn-secondary,.dw-reveal,.dw-card-hover{transition:none!important;transform:none!important;}
   .dw-reveal{opacity:1!important;}
+  details[open] > :not(summary){animation:none!important}
 }

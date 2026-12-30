@@ -255,7 +255,9 @@
 .dw-tab.is-active .dw-tab-num{background:#0F2C59;color:#fff;}
 .dw-tab-label{line-height:1.2;text-align:left;}
 #dw-workspace.dw-work{transition:opacity 200ms cubic-bezier(0.23,1,0.32,1);}
-@media (prefers-reduced-motion:reduce){.dw-tab,#dw-workspace.dw-work{transition:none!important;transform:none!important;}}
+#dw-workspace.is-swapping{opacity:.72;transform:translateY(4px)}
+#dw-workspace{transition:opacity 160ms cubic-bezier(0.23,1,0.32,1),transform 160ms cubic-bezier(0.23,1,0.32,1)}
+@media (prefers-reduced-motion:reduce){.dw-tab,#dw-workspace.dw-work,#dw-workspace{transition:none!important;transform:none!important;}}
 @media (max-width:640px){.dw-tab{flex:1 1 calc(50% - .6rem);justify-content:flex-start;}}
 @media (max-width:420px){.dw-tab{flex:1 1 100%;}}
 </style>
@@ -355,6 +357,10 @@
     var result=document.getElementById('dw-result');
     var open=document.getElementById('dw-open-page');
     var work=document.getElementById('dw-workspace');
+    if(work && !opts.silent && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)){
+      work.classList.remove('is-swapping'); void work.offsetWidth; work.classList.add('is-swapping');
+      clearTimeout(work._dwSwap); work._dwSwap=setTimeout(function(){ work.classList.remove('is-swapping'); }, 120);
+    } else if(work){ work.classList.remove('is-swapping'); }
     if(num) num.textContent=meta.num||'';
     if(title) title.textContent=tool.title;
     if(sub) sub.textContent=tool.sub||'';
