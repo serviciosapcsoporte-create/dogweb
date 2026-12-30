@@ -1,0 +1,63 @@
+/* DOGWEB BRAND SYSTEM (v1) - fuente de verdad visual
+   Uso: importar en plantillas nuevas/pilotos. NO modifica páginas existentes por sí sola.
+   Paleta B2B: fondo claro, navy/ink, verde WhatsApp acción, dorado solo badge puntual.
+*/
+:root{
+  --dw-bg:#FAFAF8;
+  --dw-surface:#FFFFFF;
+  --dw-surface-alt:#F3F5F4;
+  --dw-ink:#0F172A;
+  --dw-navy:#0F2C59;
+  --dw-muted:#5B6472;
+  --dw-green:#25D366;
+  --dw-green-hover:#1FB855;
+  --dw-gold:#FFD100;
+  --dw-border:rgba(15,23,42,.10);
+  --dw-border-strong:rgba(15,44,89,.22);
+  --dw-radius:14px;
+  --dw-radius-sm:10px;
+  --dw-shadow:0 8px 28px rgba(15,23,42,.06);
+  --dw-ease:cubic-bezier(0.23,1,0.32,1);
+  --dw-max:1120px;
+}
+
+/* Base tipográfica (opt-in envolviendo con .dw-brand) */
+.dw-brand{background:var(--dw-bg);color:var(--dw-ink);font-family:'Inter','Inter Fallback',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;}
+.dw-brand *, .dw-brand *::before, .dw-brand *::after{box-sizing:border-box;}
+.dw-brand img{max-width:100%;height:auto;display:block;}
+.dw-brand a{color:var(--dw-navy);}
+.dw-brand h1,.dw-brand h2,.dw-brand h3,.dw-brand h4{font-family:'Plus Jakarta Sans','PJS Fallback','Inter','Inter Fallback',sans-serif;color:var(--dw-ink);letter-spacing:-.015em;line-height:1.15;margin:0 0 .6rem;}
+.dw-brand p{margin:0 0 1rem;color:var(--dw-muted);}
+.dw-brand .dw-container{max-width:var(--dw-max);margin:0 auto;padding:0 1.25rem;}
+
+/* Eyebrow / badge (dorado solo puntual) */
+.dw-eyebrow{display:inline-flex;align-items:center;gap:.45rem;font:700 11px Consolas,'Courier New',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--dw-navy);background:rgba(15,44,89,.06);border:1px solid var(--dw-border-strong);border-radius:999px;padding:.38rem .85rem;}
+.dw-badge-gold{display:inline-flex;align-items:center;font:700 10px Consolas,'Courier New',monospace;letter-spacing:.08em;color:#5a4300;background:rgba(255,209,0,.22);border:1px solid rgba(255,209,0,.55);border-radius:999px;padding:.28rem .65rem;}
+
+/* Cards */
+.dw-card{background:var(--dw-surface);border:1px solid var(--dw-border);border-radius:var(--dw-radius);box-shadow:0 6px 20px rgba(15,23,42,.04);}
+.dw-card-pad{padding:1.35rem;}
+
+/* CTA primario (WhatsApp/acción) */
+.dw-btn-primary{display:inline-flex;align-items:center;gap:.55rem;background:var(--dw-green);color:#04150c;border:2px solid var(--dw-green);border-radius:999px;padding:.82rem 1.25rem;font:800 .92rem/1 'Inter','Inter Fallback',sans-serif;text-decoration:none;cursor:pointer;transition:transform 160ms var(--dw-ease),opacity 160ms var(--dw-ease);}
+.dw-btn-primary:hover{background:var(--dw-green-hover);border-color:var(--dw-green-hover);}
+.dw-btn-primary:active{transform:scale(.97);}
+.dw-btn-primary:focus-visible{outline:3px solid rgba(15,44,89,.35);outline-offset:3px;}
+
+.dw-btn-secondary{display:inline-flex;align-items:center;gap:.5rem;background:transparent;color:var(--dw-navy);border:1.5px solid var(--dw-border-strong);border-radius:999px;padding:.78rem 1.2rem;font:700 .9rem/1 'Inter','Inter Fallback',sans-serif;text-decoration:none;cursor:pointer;transition:transform 160ms var(--dw-ease),opacity 160ms var(--dw-ease);}
+.dw-btn-secondary:hover{opacity:.88;}
+.dw-btn-secondary:active{transform:scale(.97);}
+.dw-btn-secondary:focus-visible{outline:3px solid rgba(15,44,89,.35);outline-offset:3px;}
+
+/* Motion: solo transform/opacity */
+.dw-reveal{opacity:0;transform:translateY(10px);transition:transform 220ms var(--dw-ease),opacity 220ms var(--dw-ease);}
+.dw-reveal.is-visible{opacity:1;transform:translateY(0);}
+
+@media (hover:hover) and (pointer:fine){
+  .dw-card-hover{transition:transform 260ms var(--dw-ease),opacity 200ms var(--dw-ease);}
+  .dw-card-hover:hover{transform:translateY(-4px);}
+}
+@media (prefers-reduced-motion:reduce){
+  .dw-btn-primary,.dw-btn-secondary,.dw-reveal,.dw-card-hover{transition:none!important;transform:none!important;}
+  .dw-reveal{opacity:1!important;}
+}
