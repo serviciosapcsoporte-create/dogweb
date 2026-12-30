@@ -48,218 +48,53 @@
 }
 </script>
 
+<link rel="stylesheet" href="../assets/brand.css">
 <style>
-:root {
-  --bg-primary: #0a0b0d;
-  --bg-secondary: #14161a;
-  --accent: #25d366;
-  --text-main: #f3f4f6;
-  --text-muted: #9ca3af;
-  --border-color: #22252a;
+/* Articulo blog - sistema claro B2B (lote blog) */
+:root{
+  --bg-primary:#FAFAF8; --bg-secondary:#FFFFFF; --accent:#25D366; --accent-hover:#1FB855;
+  --text-main:#0F172A; --text-muted:#5B6472; --navy:#0F2C59; --border-color:rgba(15,23,42,.10);
+  --ease-out:cubic-bezier(0.23,1,0.32,1);
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body {
-  background-color: var(--bg-primary);
-  color: var(--text-main);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 16px;
-  line-height: 1.7;
-}
-a { color: var(--accent); }
-.container { max-width: 780px; margin: 0 auto; padding: 0 1.5rem; }
-header {
-  position: sticky; top: 0; z-index: 100;
-  background-color: rgba(10, 11, 13, 0.88);
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--border-color);
-}
-.nav-container { max-width: 1100px; margin: 0 auto; padding: 1rem 1.5rem; display: flex; align-items: center; justify-content: space-between; }
-.logo { display: flex; align-items: center; gap: 0.6rem; font-size: 1.3rem; font-weight: 800; color: var(--text-main); text-decoration: none; }
-.logo span { color: var(--accent); }
-.logo img { height: 38px; width: auto; }
-nav ul { display: flex; list-style: none; gap: 2rem; align-items: center; }
-nav a { color: var(--text-muted); text-decoration: none; font-size: 0.95rem; font-weight: 500; }
-nav a:hover { color: var(--accent); }
-.article-head { padding: 3rem 0 1rem; text-align: center; }
-.article-head .tagline { color: var(--accent); font-size: 0.9rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
-.article-head h1 { font-size: 2.2rem; font-weight: 900; line-height: 1.2; margin: 1rem 0; }
-.article-head .meta { color: var(--text-muted); font-size: 0.9rem; }
-.article-body { padding: 2rem 0 4rem; }
-.article-body h2 { font-size: 1.5rem; margin: 2.5rem 0 1rem; color: var(--accent); }
-.article-body p { margin-bottom: 1.2rem; color: #d1d5db; }
-.article-body ul { margin-bottom: 1.2rem; padding-left: 1.5rem; color: #d1d5db; }
-.article-body li { margin-bottom: 0.5rem; }
-
-
-
-.btn-primary {
-  background-color: var(--accent); color: #000; padding: 0.8rem 1.6rem; border-radius: 8px;
-  font-weight: 700; text-decoration: none; display: inline-block;
-}
-.btn-primary:hover { background-color: #1fb855; }
-footer { border-top: 1px solid var(--border-color); padding: 2rem 1.5rem; background: var(--bg-secondary); }
-.footer-container { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
-.footer-info p { color: var(--text-muted); font-size: 0.9rem; }
-.footer-links a { color: var(--text-muted); font-size: 0.9rem; margin-left: 1.5rem; text-decoration: none; }
-.footer-links a:hover { color: var(--accent); }
-@media (max-width: 768px) {
-  .article-head h1 { font-size: 1.6rem; }
-  nav ul { display: none; }
-}
-
-
-/* ===== CTA WhatsApp Dark Mode (rediseño global) ===== */
-.cta-box {
-  background: linear-gradient(135deg, rgba(7, 94, 84, 0.88), rgba(11, 20, 26, 0.96));
-  border: 1px solid rgba(37, 211, 102, 0.35);
-  border-radius: 20px;
-  padding: 2.5rem 2rem;
-  text-align: center;
-  margin: 3rem 0;
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  box-shadow: 0 0 30px rgba(37, 211, 102, 0.15), 0 18px 40px rgba(0, 0, 0, 0.35);
-}
-.cta-box h2, .cta-box h3 { color: #FFFFFF; }
-.cta-box p { color: #D1E4DE; }
-.cta-box h2 { font-size: 1.8rem; margin-bottom: 1rem; }
-.cta-box h3 { font-size: 1.4rem; margin-bottom: 0.8rem; }
-.cta-box p { margin-bottom: 2rem; }
-.btn-whatsapp-official {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  background-color: #25D366;
-  color: #0B141A;
-  text-decoration: none;
-  padding: 0.95rem 1.9rem;
-  border-radius: 14px;
-  font-weight: 700;
-  font-size: 1.05rem;
-  line-height: 1.2;
-  position: relative;
-  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 220ms ease;
-  animation: waPulse 2.4s ease-in-out infinite;
-}
-.btn-whatsapp-official svg { flex: 0 0 auto; }
-@media (hover: hover) and (pointer: fine) {
-  .btn-whatsapp-official:hover {
-    transform: translateY(-3px) scale(1.03);
-    box-shadow: 0 0 25px rgba(37, 211, 102, 0.6);
-    animation-play-state: paused;
-  }
-}
-@keyframes waPulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.35); }
-  50% { box-shadow: 0 0 20px 2px rgba(37, 211, 102, 0.08); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .btn-whatsapp-official { animation: none; }
-}
-
-
-/* === CTA DINAMICO WHATSAPP (badge live + radar + hover 3D) === */
-.wa-dynamic-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.15rem;
-  width: 100%;
-}
-.wa-status-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  padding: 0.42rem 1.05rem;
-  border-radius: 999px;
-  background: rgba(11, 20, 26, 0.55);
-  border: 1px solid rgba(37, 211, 102, 0.42);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-}
-.wa-ping-dot {
-  position: relative;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #25d366;
-  flex: 0 0 auto;
-}
-.wa-ping-dot::after {
-  content: "";
-  position: absolute;
-  inset: -4px;
-  border-radius: 50%;
-  border: 2px solid #25d366;
-  animation: waPing 2s cubic-bezier(0, 0, 0.2, 1) infinite;
-}
-@keyframes waPing {
-  0% { transform: scale(0.8); opacity: 1; }
-  100% { transform: scale(2); opacity: 0; }
-}
-.wa-status-text {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: #d1fae5;
-  white-space: nowrap;
-}
-.wa-button-wrapper {
-  position: relative;
-  display: inline-block;
-}
-.wa-radar-ring {
-  position: absolute;
-  inset: 0;
-  border: 2px solid rgba(37, 211, 102, 0.5);
-  border-radius: 16px;
-  animation: waRadar 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
-  pointer-events: none;
-}
-@keyframes waRadar {
-  0% { transform: scale(1); opacity: 0.9; }
-  100% { transform: scale(1.45); opacity: 0; }
-}
-.wa-btn-dynamic {
-  position: relative;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  background: #25d366;
-  color: #0b141a;
-  text-decoration: none;
-  padding: 1rem 1.9rem;
-  border-radius: 16px;
-  font-weight: 800;
-  font-size: 1.05rem;
-  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.35);
-  transition: transform 0.22s ease-out, box-shadow 0.22s ease-out;
-}
-.wa-icon { flex: 0 0 auto; }
-.wa-arrow {
-  display: inline-flex;
-  margin-left: 0.2rem;
-  transition: transform 0.22s ease-out;
-}
-@media (hover: hover) and (pointer: fine) {
-  .wa-btn-dynamic:hover {
-    transform: translateY(-3px) scale(1.05);
-    box-shadow: 0 0 35px rgba(37, 211, 102, 0.7), 0 10px 30px rgba(37, 211, 102, 0.35);
-  }
-  .wa-btn-dynamic:hover .wa-arrow { transform: translateX(6px); }
-}
-.contact-left .wa-dynamic-container { align-items: flex-start; }
-@media (max-width: 480px) {
-  .wa-status-text { font-size: 0.65rem; letter-spacing: 0.06em; white-space: normal; text-align: center; }
-  .wa-btn-dynamic { padding: 0.9rem 1.5rem; font-size: 1rem; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .wa-ping-dot::after, .wa-radar-ring { animation: none; opacity: 0.55; }
-}
-
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg-primary);color:var(--text-main);font-family:'Inter','Inter Fallback',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--navy)}
+img{max-width:100%;height:auto;display:block}
+.container{max-width:860px;margin:0 auto;padding:0 1.5rem}
+header{position:sticky;top:0;z-index:100;background:rgba(250,250,248,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--border-color)}
+.nav-container{max-width:1120px;margin:0 auto;padding:1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.logo{display:flex;align-items:center;gap:.6rem;font-size:1.3rem;font-weight:800;color:var(--text-main);text-decoration:none;font-family:'Plus Jakarta Sans','PJS Fallback','Inter',sans-serif}
+.logo span{color:var(--navy)}
+.logo img{height:38px;width:auto}
+nav ul{display:flex;list-style:none;gap:1.6rem;align-items:center}
+nav a{color:var(--text-muted);text-decoration:none;font-size:.95rem;font-weight:600}
+nav a:hover{color:var(--navy)}
+nav a.btn-cta{background:var(--accent);color:#04150c;padding:.72rem 1.15rem;border-radius:999px;font-weight:800;border:2px solid var(--accent);text-decoration:none;transition:transform 160ms var(--ease-out),opacity 160ms var(--ease-out)}
+nav a.btn-cta:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:#04150c}
+nav a.btn-cta:active{transform:scale(.97)}
+.article-head{padding:2.5rem 0 1rem;text-align:left}
+.article-head .tagline,.tagline{display:inline-flex;align-items:center;font:700 11px Consolas,'Courier New',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);background:rgba(15,44,89,.06);border:1px solid rgba(15,44,89,.18);border-radius:999px;padding:.38rem .85rem;margin-bottom:1rem}
+.article-head h1{font-family:'Plus Jakarta Sans','PJS Fallback','Inter',sans-serif;font-size:clamp(1.8rem,3.4vw,2.7rem);font-weight:800;line-height:1.15;margin:0 0 .8rem;color:var(--text-main);letter-spacing:-.02em}
+.article-head .meta{color:var(--text-muted);font-size:.95rem}
+.article-body{padding:1rem 0 3rem}
+.article-body h2{font-family:'Plus Jakarta Sans','PJS Fallback','Inter',sans-serif;font-size:1.5rem;margin:2.2rem 0 .9rem;color:var(--text-main);line-height:1.2}
+.article-body h3{font-family:'Plus Jakarta Sans','PJS Fallback','Inter',sans-serif;font-size:1.15rem;margin:1.4rem 0 .5rem;color:var(--navy)}
+.article-body p{margin-bottom:1.1rem;color:#334155}
+.article-body ul,.article-body ol{margin:0 0 1.2rem 1.3rem;color:#334155}
+.article-body li{margin-bottom:.45rem}
+.article-body strong{color:var(--text-main)}
+.article-body a{color:var(--navy);text-decoration:underline;text-underline-offset:2px}
+.note{background:#fff;border:1px solid var(--border-color);border-left:4px solid var(--accent);border-radius:12px;padding:1rem 1.25rem;margin:1.5rem 0;color:var(--text-muted);box-shadow:0 6px 20px rgba(15,23,42,.04)}
+.note strong{color:var(--text-main)}
+footer{border-top:1px solid var(--border-color);padding:2rem 1.5rem;background:#fff}
+.footer-container{max-width:1120px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-info p{color:var(--text-muted);font-size:.9rem}
+.footer-links a{color:var(--text-muted);font-size:.9rem;margin-left:1.2rem;text-decoration:none}
+.footer-links a:hover{color:var(--navy)}
+@media (max-width: 768px){.article-head h1{font-size:1.8rem} nav ul{display:none} .footer-links a{margin-left:0;margin-right:1rem}}
+@media (hover:hover) and (pointer:fine){nav a{transition:color 160ms var(--ease-out),opacity 160ms var(--ease-out),transform 160ms var(--ease-out)}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}nav a.btn-cta{transition:none!important}}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-EWFDLTCM8R"></script>
@@ -362,13 +197,14 @@ code,pre,kbd,.dw-mono{font-family:var(--font-mono);}
 <header>
   <div class="nav-container">
     <a href="../index.html" class="logo">
-      <img src="../logo.png" alt="" width="38" height="38" loading="eager">
+      <img src="../logo.png" alt="DogWeb" width="38" height="38" loading="eager">
       <span>Dog</span>Web
     </a>
-    <nav>
+    <nav aria-label="Principal">
       <ul>
         <li><a href="../index.html">Inicio</a></li>
-        <li><a href="../marketing-para-abogados.html">Marketing para Abogados</a></li>
+        <li><a href="../herramientas/">Herramientas gratis</a></li>
+        <li><a href="../index.html#servicios">Servicios</a></li>
         <li><a href="https://wa.me/573337450634?text=Hola%20DogWeb" class="btn-cta" target="_blank" rel="noopener noreferrer">Hablar ahora</a></li>
       </ul>
     </nav>
@@ -421,15 +257,16 @@ code,pre,kbd,.dw-mono{font-family:var(--font-mono);}
 <footer>
   <div class="footer-container">
     <div class="footer-info">
-      <p>© 2026 DogWeb. Todos los derechos reservados.</p>
-      <p style="font-size: 0.8rem; margin-top: 0.2rem;">Bogotá, Colombia · Alejandro Piraquive · dogweb.lat</p>
+      <p><strong style="color:var(--text-main);">DogWeb</strong> Agencia Digital</p>
+      <p>Tu socio en estrategia digital &middot; Bogot?, Colombia &middot; <a href="https://dogweb.lat" style="color:var(--navy);">dogweb.lat</a></p>
     </div>
     <div class="footer-links">
-      <a href="https://serviciosapc.site" target="_blank">serviciosapc.site</a>
       <a href="../index.html">Inicio</a>
+      <a href="../herramientas/">Herramientas gratis</a>
+      <a href="../blog.html">Blog</a>
+      <a href="https://wa.me/573337450634" target="_blank" rel="noopener noreferrer">WhatsApp</a>
     </div>
-        <a href="/herramientas/">Herramientas gratis</a>
-</div>
+  </div>
 </footer>
 
 
