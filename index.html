@@ -3496,38 +3496,37 @@ src="https://www.facebook.com/tr?id=1186727650437133&ev=PageView&noscript=1"
 
 <!-- DOGWEB-TOOLS-FREE -->
 <style>
-#herramientas-gratis.dw-tools-banner{background:#FAFAF8;padding:72px 20px;overflow-x:clip;border-top:1px solid #E5E7EB;border-bottom:1px solid #E5E7EB}
-.dw-tools-banner .dw-tb-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
-.dw-tools-banner .dw-tb-copy{min-width:0}
-.dw-tools-banner .dw-tb-badge{display:inline-flex;align-items:center;gap:8px;font:700 11px/1.2 Consolas,'Courier New',monospace;letter-spacing:.08em;text-transform:uppercase;color:#0F2C59;background:#FFFFFF;border:1px solid #E5E7EB;border-radius:999px;padding:10px 14px;margin-bottom:18px}
-.dw-tools-banner .dw-tb-title{font-family:'Plus Jakarta Sans','Inter',system-ui,-apple-system,sans-serif;font-size:clamp(30px,4.2vw,48px);line-height:1.1;letter-spacing:-.02em;color:#0F172A;margin:0 0 16px;font-weight:800}
-.dw-tools-banner .dw-tb-sub{font-family:'Inter','Plus Jakarta Sans',system-ui,sans-serif;font-size:17px;line-height:1.75;color:#5B6472;margin:0 0 28px;max-width:640px}
+#herramientas-gratis.dw-tools-banner{position:relative;overflow-x:clip;background:#0F2C59;border-top:1px solid #E5E7EB;border-bottom:1px solid #E5E7EB}
+.dw-tools-banner .dw-tb-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.dw-tools-banner .dw-tb-bg img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;filter:saturate(.72) brightness(.62)}
+.dw-tools-banner .dw-tb-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,23,42,.88) 0%,rgba(15,23,42,.72) 42%,rgba(15,23,42,.38) 100%)}
+.dw-tools-banner .dw-tb-inner{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:84px 24px;min-height:520px;display:flex;align-items:center}
+.dw-tools-banner .dw-tb-copy{max-width:760px;min-width:0}
+.dw-tools-banner .dw-tb-badge{display:inline-flex;align-items:center;gap:8px;font:700 11px/1.2 Consolas,'Courier New',monospace;letter-spacing:.08em;text-transform:uppercase;color:#F8FAFC;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:10px 14px;margin-bottom:18px}
+.dw-tools-banner .dw-tb-title{font-family:'Plus Jakarta Sans','Inter',system-ui,-apple-system,sans-serif;font-size:clamp(30px,4.4vw,52px);line-height:1.1;letter-spacing:-.02em;color:#FAFAF8;margin:0 0 16px;font-weight:800}
+.dw-tools-banner .dw-tb-sub{font-family:'Inter','Plus Jakarta Sans',system-ui,sans-serif;font-size:17px;line-height:1.75;color:rgba(250,250,248,.9);margin:0 0 28px;max-width:720px}
 .dw-tools-banner .dw-tb-cta{display:inline-flex;align-items:center;gap:10px;background:#25D366;color:#FFFFFF;font-family:'Plus Jakarta Sans','Inter',system-ui,sans-serif;font-weight:800;font-size:16px;line-height:1;padding:16px 28px;border-radius:12px;border:1px solid #1fb855;text-decoration:none;box-shadow:0 8px 24px rgba(37,211,102,.22);transition:transform 160ms cubic-bezier(0.23,1,0.32,1),opacity 160ms cubic-bezier(0.23,1,0.32,1),box-shadow 160ms cubic-bezier(0.23,1,0.32,1);will-change:transform}
 @media (hover:hover) and (pointer:fine){
   .dw-tools-banner .dw-tb-cta:hover{background:#1fb855;transform:translateY(-2px);box-shadow:0 12px 30px rgba(37,211,102,.28)}
 }
 .dw-tools-banner .dw-tb-cta:active{transform:scale(0.97)}
-.dw-tools-banner .dw-tb-cta:focus-visible{outline:2px solid #0F2C59;outline-offset:3px}
-.dw-tools-banner .dw-tb-micro{margin:14px 0 0;font:500 13px/1.6 'Inter','Plus Jakarta Sans',system-ui,sans-serif;color:#5B6472}
+.dw-tools-banner .dw-tb-cta:focus-visible{outline:2px solid #FFD100;outline-offset:3px}
+.dw-tools-banner .dw-tb-micro{margin:14px 0 0;font:500 13px/1.6 'Inter','Plus Jakarta Sans',system-ui,sans-serif;color:rgba(250,250,248,.78)}
 .dw-tools-banner .dw-tb-chips{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:24px;padding:0;list-style:none}
-.dw-tools-banner .dw-tb-chips li{display:inline-flex;align-items:flex-start;gap:8px;font:600 13px/1.5 'Inter','Plus Jakarta Sans',system-ui,sans-serif;color:#0F172A}
-.dw-tools-banner .dw-tb-chips .dw-tb-check{color:#1fb855;font-weight:800;flex:0 0 auto}
-.dw-tools-banner .dw-tb-wa{margin:18px 0 0;font:500 13px/1.7 'Inter','Plus Jakarta Sans',system-ui,sans-serif;color:#5B6472;max-width:640px}
-.dw-tools-banner .dw-tb-wa a{color:#0F2C59;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.dw-tools-banner .dw-tb-wa a:hover{color:#1fb855}
-.dw-tools-banner .dw-tb-media{min-width:0;position:relative}
-.dw-tools-banner .dw-tb-visual{margin:0;border-radius:20px;overflow:hidden;border:1px solid #E5E7EB;background:#FFFFFF;box-shadow:0 16px 40px rgba(15,44,89,.08)}
-.dw-tools-banner .dw-tb-visual img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#EEF2F6}
+.dw-tools-banner .dw-tb-chips li{display:inline-flex;align-items:flex-start;gap:8px;font:600 13px/1.5 'Inter','Plus Jakarta Sans',system-ui,sans-serif;color:#FAFAF8}
+.dw-tools-banner .dw-tb-chips .dw-tb-check{color:#25D366;font-weight:800;flex:0 0 auto}
+.dw-tools-banner .dw-tb-wa{margin:18px 0 0;font:500 13px/1.7 'Inter','Plus Jakarta Sans',system-ui,sans-serif;color:rgba(250,250,248,.82);max-width:720px}
+.dw-tools-banner .dw-tb-wa a{color:#FFFFFF;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.dw-tools-banner .dw-tb-wa a:hover{color:#25D366}
 .dw-tools-banner .dw-tb-reveal{opacity:0;transform:translateY(18px);transition:opacity 420ms cubic-bezier(0.23,1,0.32,1),transform 420ms cubic-bezier(0.23,1,0.32,1)}
 .dw-tools-banner .dw-tb-reveal.is-in{opacity:1;transform:translateY(0)}
-.dw-tools-banner .dw-tb-reveal.d2{transition-delay:100ms}
 @media (max-width: 960px){
-  .dw-tools-banner .dw-tb-inner{grid-template-columns:1fr;gap:28px}
-  .dw-tools-banner .dw-tb-media{order:-1}
+  .dw-tools-banner .dw-tb-bg::after{background:linear-gradient(180deg,rgba(15,23,42,.58) 0%,rgba(15,23,42,.84) 100%)}
+  .dw-tools-banner .dw-tb-inner{padding:72px 20px;min-height:440px}
   .dw-tools-banner .dw-tb-sub{max-width:none}
 }
 @media (max-width: 520px){
-  #herramientas-gratis.dw-tools-banner{padding:52px 16px 92px}
+  .dw-tools-banner .dw-tb-inner{padding:56px 16px 92px;min-height:0}
   .dw-tools-banner .dw-tb-cta{width:100%;justify-content:center;text-align:center}
   .dw-tools-banner .dw-tb-chips{flex-direction:column;gap:10px}
 }
@@ -3537,6 +3536,9 @@ src="https://www.facebook.com/tr?id=1186727650437133&ev=PageView&noscript=1"
 }
 </style>
 <section class="dw-tools-banner" id="herramientas-gratis" aria-labelledby="dw-tools-banner-title">
+  <div class="dw-tb-bg" aria-hidden="true">
+    <img src="assets/images/herramientas-gratuitas-banner.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async">
+  </div>
   <div class="dw-tb-inner">
     <div class="dw-tb-copy dw-tb-reveal">
       <span class="dw-tb-badge">??? HERRAMIENTAS Y DIAGN?STICOS GRATUITOS ? SIN FORMULARIOS LARGOS</span>
@@ -3550,11 +3552,6 @@ src="https://www.facebook.com/tr?id=1186727650437133&ev=PageView&noscript=1"
         <li><span class="dw-tb-check" aria-hidden="true">?</span><span>Sin llamadas molestas</span></li>
       </ul>
       <p class="dw-tb-wa">?Prefiere que lo revisemos juntos? <a href="https://wa.me/573337450634?text=Hola%20DogWeb%2C%20quiero%20un%20diagn%C3%B3stico%20B2B%20gratuito" target="_blank" rel="noopener noreferrer" data-track="banner_herramientas_whatsapp">Escr?banos por WhatsApp</a> ? Diagn?stico inicial sin costo, sin compromiso.</p>
-    </div>
-    <div class="dw-tb-media dw-tb-reveal d2">
-      <figure class="dw-tb-visual">
-        <img src="assets/images/herramientas-gratuitas-banner.jpg" alt="Centro de herramientas gratuitas de DogWeb: diagn?sticos B2B de visibilidad local, WhatsApp, web, visi?n IA y ticket promedio" width="1600" height="900" loading="lazy" decoding="async">
-      </figure>
     </div>
   </div>
 </section>
