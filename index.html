@@ -3495,53 +3495,84 @@ src="https://www.facebook.com/tr?id=1186727650437133&ev=PageView&noscript=1"
 <!-- ¿POR QUÉ DOGWEB? -->
 
 <!-- DOGWEB-TOOLS-FREE -->
-<section class="dw-tools" id="herramientas-gratis">
-  <div class="dw-tools-inner">
-    <div class="dw-tools-head">
-      <span class="dw-tools-eyebrow">HERRAMIENTAS GRATUITAS &middot; DIAGN&Oacute;STICO EN 5 MIN</span>
-      <h2>Empiece con <em>datos</em>, no con una propuesta.</h2>
-      <p>Cinco herramientas gratis, cada una con su p&aacute;gina propia: sin formularios largos, sin compromiso y con un diagn&oacute;stico inmediato. M&aacute;ximo 4 campos por herramienta.</p>
+<style>
+#herramientas-gratis.dw-tools-banner{background:#FAFAF8;padding:72px 20px;overflow-x:clip;border-top:1px solid #E5E7EB;border-bottom:1px solid #E5E7EB}
+.dw-tools-banner .dw-tb-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.dw-tools-banner .dw-tb-copy{min-width:0}
+.dw-tools-banner .dw-tb-badge{display:inline-flex;align-items:center;gap:8px;font:700 11px/1.2 Consolas,'Courier New',monospace;letter-spacing:.08em;text-transform:uppercase;color:#0F2C59;background:#FFFFFF;border:1px solid #E5E7EB;border-radius:999px;padding:10px 14px;margin-bottom:18px}
+.dw-tools-banner .dw-tb-title{font-family:'Plus Jakarta Sans','Inter',system-ui,-apple-system,sans-serif;font-size:clamp(30px,4.2vw,48px);line-height:1.1;letter-spacing:-.02em;color:#0F172A;margin:0 0 16px;font-weight:800}
+.dw-tools-banner .dw-tb-sub{font-family:'Inter','Plus Jakarta Sans',system-ui,sans-serif;font-size:17px;line-height:1.75;color:#5B6472;margin:0 0 28px;max-width:640px}
+.dw-tools-banner .dw-tb-cta{display:inline-flex;align-items:center;gap:10px;background:#25D366;color:#FFFFFF;font-family:'Plus Jakarta Sans','Inter',system-ui,sans-serif;font-weight:800;font-size:16px;line-height:1;padding:16px 28px;border-radius:12px;border:1px solid #1fb855;text-decoration:none;box-shadow:0 8px 24px rgba(37,211,102,.22);transition:transform 160ms cubic-bezier(0.23,1,0.32,1),opacity 160ms cubic-bezier(0.23,1,0.32,1),box-shadow 160ms cubic-bezier(0.23,1,0.32,1);will-change:transform}
+@media (hover:hover) and (pointer:fine){
+  .dw-tools-banner .dw-tb-cta:hover{background:#1fb855;transform:translateY(-2px);box-shadow:0 12px 30px rgba(37,211,102,.28)}
+}
+.dw-tools-banner .dw-tb-cta:active{transform:scale(0.97)}
+.dw-tools-banner .dw-tb-cta:focus-visible{outline:2px solid #0F2C59;outline-offset:3px}
+.dw-tools-banner .dw-tb-micro{margin:14px 0 0;font:500 13px/1.6 'Inter','Plus Jakarta Sans',system-ui,sans-serif;color:#5B6472}
+.dw-tools-banner .dw-tb-chips{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:24px;padding:0;list-style:none}
+.dw-tools-banner .dw-tb-chips li{display:inline-flex;align-items:flex-start;gap:8px;font:600 13px/1.5 'Inter','Plus Jakarta Sans',system-ui,sans-serif;color:#0F172A}
+.dw-tools-banner .dw-tb-chips .dw-tb-check{color:#1fb855;font-weight:800;flex:0 0 auto}
+.dw-tools-banner .dw-tb-wa{margin:18px 0 0;font:500 13px/1.7 'Inter','Plus Jakarta Sans',system-ui,sans-serif;color:#5B6472;max-width:640px}
+.dw-tools-banner .dw-tb-wa a{color:#0F2C59;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.dw-tools-banner .dw-tb-wa a:hover{color:#1fb855}
+.dw-tools-banner .dw-tb-media{min-width:0;position:relative}
+.dw-tools-banner .dw-tb-visual{margin:0;border-radius:20px;overflow:hidden;border:1px solid #E5E7EB;background:#FFFFFF;box-shadow:0 16px 40px rgba(15,44,89,.08)}
+.dw-tools-banner .dw-tb-visual img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#EEF2F6}
+.dw-tools-banner .dw-tb-reveal{opacity:0;transform:translateY(18px);transition:opacity 420ms cubic-bezier(0.23,1,0.32,1),transform 420ms cubic-bezier(0.23,1,0.32,1)}
+.dw-tools-banner .dw-tb-reveal.is-in{opacity:1;transform:translateY(0)}
+.dw-tools-banner .dw-tb-reveal.d2{transition-delay:100ms}
+@media (max-width: 960px){
+  .dw-tools-banner .dw-tb-inner{grid-template-columns:1fr;gap:28px}
+  .dw-tools-banner .dw-tb-media{order:-1}
+  .dw-tools-banner .dw-tb-sub{max-width:none}
+}
+@media (max-width: 520px){
+  #herramientas-gratis.dw-tools-banner{padding:52px 16px 92px}
+  .dw-tools-banner .dw-tb-cta{width:100%;justify-content:center;text-align:center}
+  .dw-tools-banner .dw-tb-chips{flex-direction:column;gap:10px}
+}
+@media (prefers-reduced-motion: reduce){
+  .dw-tools-banner .dw-tb-cta,.dw-tools-banner .dw-tb-reveal{transition:none !important;transform:none !important}
+  .dw-tools-banner .dw-tb-reveal{opacity:1 !important}
+}
+</style>
+<section class="dw-tools-banner" id="herramientas-gratis" aria-labelledby="dw-tools-banner-title">
+  <div class="dw-tb-inner">
+    <div class="dw-tb-copy dw-tb-reveal">
+      <span class="dw-tb-badge">??? HERRAMIENTAS Y DIAGN?STICOS GRATUITOS ? SIN FORMULARIOS LARGOS</span>
+      <h2 class="dw-tb-title" id="dw-tools-banner-title">Cinco diagn?sticos interactivos para destapar los cuellos de botella de tu negocio</h2>
+      <p class="dw-tb-sub">Evaluamos tu visibilidad local en Google Maps, fugas por demora en WhatsApp, tipo de web necesaria, operaci?n con visi?n IA (Hikvision/Dahua) y ticket promedio. En una sola p?gina, en menos de 5 minutos y con resultados inmediatos para tomar decisiones con datos reales.</p>
+      <a class="dw-tb-cta" href="herramientas/" data-track="banner_herramientas_home" aria-label="Entrar al Centro de Herramientas Gratuitas">?? Entrar al Centro de Herramientas Gratuitas <span aria-hidden="true">?</span></a>
+      <p class="dw-tb-micro">Cada diagn?stico requiere m?ximo 4 campos. Sin registros eternos ni compromisos.</p>
+      <ul class="dw-tb-chips" aria-label="Beneficios">
+        <li><span class="dw-tb-check" aria-hidden="true">?</span><span>Resultados inmediatos en pantalla</span></li>
+        <li><span class="dw-tb-check" aria-hidden="true">?</span><span>Medici?n real de fugas</span></li>
+        <li><span class="dw-tb-check" aria-hidden="true">?</span><span>Sin llamadas molestas</span></li>
+      </ul>
+      <p class="dw-tb-wa">?Prefiere que lo revisemos juntos? <a href="https://wa.me/573337450634?text=Hola%20DogWeb%2C%20quiero%20un%20diagn%C3%B3stico%20B2B%20gratuito" target="_blank" rel="noopener noreferrer" data-track="banner_herramientas_whatsapp">Escr?banos por WhatsApp</a> ? Diagn?stico inicial sin costo, sin compromiso.</p>
     </div>
-    <div class="dw-tools-grid">
-      <a class="dw-tool-card" href="herramientas/visibilidad-local-google-maps.html">
-        <span class="dw-tool-num">01 &middot; DIAGN&Oacute;STICO</span>
-        <span class="dw-tool-icon" aria-hidden="true">&#128205;</span>
-        <h3>Checklist de Visibilidad Local y Google Maps</h3>
-        <p>&#191;Aparece su negocio cuando lo buscan en su zona? Revise ficha, rese&ntilde;as y se&ntilde;ales locales en 5 minutos.</p>
-        <span class="dw-tool-go">ABRIR DIAGN&Oacute;STICO &rarr;</span>
-      </a>
-      <a class="dw-tool-card" href="herramientas/calculadora-fuga-respuesta-whatsapp.html">
-        <span class="dw-tool-num">02 &middot; MEDICI&Oacute;N</span>
-        <span class="dw-tool-icon" aria-hidden="true">&#9201;</span>
-        <h3>Calculadora de Fuga por Demora en Respuesta</h3>
-        <p>Cu&aacute;ntos clientes potenciales se enfr&iacute;an mientras su negocio tarda en contestar por WhatsApp.</p>
-        <span class="dw-tool-go">ABRIR DIAGN&Oacute;STICO &rarr;</span>
-      </a>
-      <a class="dw-tool-card" href="herramientas/web-landing-o-catalogo.html">
-        <span class="dw-tool-num">03 &middot; DIAGN&Oacute;STICO</span>
-        <span class="dw-tool-icon" aria-hidden="true">&#129513;</span>
-        <h3>Evaluador: &#191;Web, Landing o Cat&aacute;logo?</h3>
-        <p>Un veredicto directo seg&uacute;n c&oacute;mo compran sus clientes y qu&eacute; quiere lograr en digital.</p>
-        <span class="dw-tool-go">ABRIR DIAGN&Oacute;STICO &rarr;</span>
-      </a>
-      <a class="dw-tool-card" href="herramientas/checklist-vision-ia-operacion.html">
-        <span class="dw-tool-num">04 &middot; OPERACI&Oacute;N</span>
-        <span class="dw-tool-icon" aria-hidden="true">&#128247;</span>
-        <h3>Checklist de Operaci&oacute;n con Visi&oacute;n IA (Hikvision / Dahua)</h3>
-        <p>&#191;Sus c&aacute;maras solo graban o pueden entregar conteo y datos &uacute;tiles a su operaci&oacute;n?</p>
-        <span class="dw-tool-go">ABRIR DIAGN&Oacute;STICO &rarr;</span>
-      </a>
-      <a class="dw-tool-card" href="herramientas/simulador-ticket-promedio.html">
-        <span class="dw-tool-num">05 &middot; SIMULADOR</span>
-        <span class="dw-tool-icon" aria-hidden="true">&#127991;</span>
-        <h3>Simulador de Ticket Promedio</h3>
-        <p>Combos y adicionales para vender m&aacute;s sin bajar margen. Ideal para restaurantes y comercio.</p>
-        <span class="dw-tool-go">ABRIR DIAGN&Oacute;STICO &rarr;</span>
-      </a>
+    <div class="dw-tb-media dw-tb-reveal d2">
+      <figure class="dw-tb-visual">
+        <img src="assets/images/herramientas-gratuitas-banner.jpg" alt="Centro de herramientas gratuitas de DogWeb: diagn?sticos B2B de visibilidad local, WhatsApp, web, visi?n IA y ticket promedio" width="1600" height="900" loading="lazy" decoding="async">
+      </figure>
     </div>
-    <div class="dw-tools-cta">&#191;Prefiere que lo revisemos juntos? <a href="https://wa.me/573337450634?text=Hola%20Alejandro%2C%20quiero%20mi%20diagn%C3%B3stico%20B2B%20gratuito">Escr&iacute;banos por WhatsApp</a> &middot; Diagn&oacute;stico inicial sin costo, sin compromiso.</div>
   </div>
 </section>
+<script>
+(function(){
+  var root = document.querySelector('#herramientas-gratis.dw-tools-banner');
+  if(!root) return;
+  var items = [].slice.call(root.querySelectorAll('.dw-tb-reveal'));
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce || !('IntersectionObserver' in window)){ items.forEach(function(el){ el.classList.add('is-in'); }); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('is-in'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.18});
+  items.forEach(function(el){ io.observe(el); });
+})();
+</script>
 
 <section class="why-section" id="porque">
   <div class="why-container">
